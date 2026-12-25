@@ -1,0 +1,59 @@
+{
+ "profile": "MCP-GOV-1",
+ "version": "0.1",
+ "ts": "2026-12-26 00:37:35",
+ "verdict": "CONFORMANT",
+ "passed": 7,
+ "total": 7,
+ "checks": [
+  {
+   "id": "G1",
+   "name": "allow_and_trace_context",
+   "description": "authenticated tools/call -> 200 + valid W3C traceparent",
+   "pass": true,
+   "detail": "status=200 traceparent=00-e254a06cf1b00350d9c275961edeb410-6c3fc01857016e99-01"
+  },
+  {
+   "id": "G2",
+   "name": "traceparent_propagation",
+   "description": "caller-supplied traceparent is preserved (SEP-414)",
+   "pass": true,
+   "detail": "in=00-8d7255baed2aa3df4cdc6edc3057425a-343e2a202e4111cc-01 out=00-8d7255baed2aa3df4cdc6edc3057425a-343e2a202e4111cc-01"
+  },
+  {
+   "id": "G3",
+   "name": "auth_fail_closed",
+   "description": "forged and missing Bearer -> 401",
+   "pass": true,
+   "detail": "forged=401 missing=401"
+  },
+  {
+   "id": "G4",
+   "name": "header_body_guard",
+   "description": "Mcp-Name / Mcp-Method mismatch -> 400 security_event (SEP-2243)",
+   "pass": true,
+   "detail": "name_mismatch=400 method_mismatch=400"
+  },
+  {
+   "id": "G5",
+   "name": "edge_pdp_default_deny",
+   "description": "write tool not whitelisted -> 403 E_POLICY_DENY",
+   "pass": true,
+   "detail": "status=403"
+  },
+  {
+   "id": "G6",
+   "name": "downstream_agnostic",
+   "description": "mock downstream allowed + denied; trace propagated",
+   "pass": true,
+   "detail": "mock_allow=200 mock_tp=True mock_deny=403"
+  },
+  {
+   "id": "G7",
+   "name": "audit_hash_chain",
+   "description": "append-only hash chain intact",
+   "pass": true,
+   "detail": "rows=55 intact=True"
+  }
+ ]
+}

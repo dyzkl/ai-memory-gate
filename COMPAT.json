@@ -1,0 +1,504 @@
+{
+  "tested_at": "2026-12-20",
+  "memory_gate": "0.40.0",
+  "memory_gate_protocol": "0.33.0",
+  "mcp_protocol_handshake": "2024-11-05",
+  "contract": {
+    "file": "TOOLFACE_CONTRACT.json",
+    "version": 1,
+    "toolface_sha256": "ac57d726d608a6d815c3f4dcc4b7c512175f54a90f4a20de42f17126f23c6855",
+    "tool_count": 9
+  },
+  "tested_runtimes": {
+    "python": "3.12.10",
+    "kollab": {
+      "version": "0.33.0",
+      "python": "3.14.7",
+      "venv": "C:\\Users\\dengy\\.kollab-venv314",
+      "verified": "MCP discovery 9 tools; single-agent memory.search (injection ledger 343/344); --hub status local folder (network: not connected)",
+      "not_verified": "multi-agent concurrent; file/shell tools e2e; task ledger; hub_ask; web UI/capture; cross-machine hub"
+    }
+  },
+  "upgrade_policy": {
+    "auto_upgrade_memory_gate": false,
+    "auto_upgrade_kollab": false,
+    "rule": "Manual, gated: pin runtime -> run `mg.py compat` -> upgrade in its own venv -> run `mg.py compat` + `mg.py quickstart` -> rollback if fail. Memory-gate contract bump is deliberate (mg_contract.py --bump + mg_resign.py)."
+  },
+  "client_matrix": {
+    "workbuddy": {
+      "config": "C:\\Users\\dengy\\.workbuddy\\mcp.json",
+      "entry": "mcpServers.ai-memory-gate",
+      "command": "C:\\Users\\dengy\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "args": "C:\\Users\\dengy\\.ai-memory-gate\\runtime\\scripts\\memory_gate_server.py",
+      "verified_at": "2026-12-20",
+      "note": "command = system Python 3.12 (changed 2026-12-20)"
+    },
+    "harness": {
+      "config": "C:\\Users\\dengy\\Documents\\deepseek-harness\\default-workspace\\dsh-memory-gate-bundle\\cordis.patch.yml",
+      "entry": "@deepseek-ai/dsh-mcp-client",
+      "command": "system Python 3.12",
+      "args": "C:\\Users\\dengy\\.ai-memory-gate\\runtime\\scripts\\memory_gate_server.py",
+      "verified_at": "2026-12-20"
+    },
+    "lobsterai": {
+      "config": "C:\\Users\\dengy\\AppData\\Roaming\\LobsterAI\\dsh-profile\\profiles\\lobsterai\\cordis.patch.yml",
+      "entry": "@deepseek-ai/dsh-mcp-client",
+      "command": "system Python 3.12",
+      "args": "C:\\Users\\dengy\\.ai-memory-gate\\runtime\\scripts\\memory_gate_server.py",
+      "verified_at": "2026-12-20"
+    },
+    "kollab": {
+      "config": "C:\\Users\\dengy\\.kollab\\mcp\\mcp_settings.json",
+      "entry": "servers.ai-memory-gate",
+      "command": "system Python 3.12 (quoted)",
+      "version": "0.33.0",
+      "args": "C:\\Users\\dengy\\.ai-memory-gate\\runtime\\scripts\\memory_gate_server.py",
+      "verified_at": "2026-12-20"
+    },
+    "marvis": {
+      "note": "skill copy only (SKILL.md); no MCP config — depends on SKILL paths",
+      "verified_at": "2026-12-20"
+    }
+  },
+  "runtime_copy": "C:\\Users\\dengy\\.ai-memory-gate\\runtime",
+  "local_runtime_matrix": {
+    "verified_at": "2026-12-20",
+    "ollama": "0.40.22",
+    "gpu": "RTX 4070 Laptop 8GB (CUDA 8.9)",
+    "model": "qwen3-8b-16k",
+    "num_ctx": 16384,
+    "gpu_split": "100% GPU",
+    "system_prompt": "~/.kollab/memory-gate-prompts/kollab_system_prompt_memory_v2.md",
+    "wrapper": "~/.kollab/memory-gate-prompts/kollab-mg.cmd",
+    "agent_tools_count": 18,
+    "agent_tools": [
+      "file-read",
+      "file-edit",
+      "file-append",
+      "file-create",
+      "file-grep",
+      "file-find",
+      "terminal",
+      "terminal-output",
+      "git",
+      "mcp",
+      "mcp-tool"
+    ],
+    "hub_enabled": false,
+    "env": "KOLLAB_HUB_DISABLED=1 (solo; set by wrapper)",
+    "validated": [
+      "S1a file/shell 34s",
+      "S1b memory.search DONE 36s (injection 397)",
+      "S1 combined 81s DONE (injection 400)"
+    ],
+    "next_phase": "S2 multi-agent: hub on; add hub-*/task-* to agent tools; do NOT set KOLLAB_HUB_DISABLED",
+    "s2_validated": {
+      "date": "2026-12-20",
+      "how": "kollab --as coder -d / --as reviewer -d (detached; pipe mode skips presence)",
+      "hub_enabled": true,
+      "agent_tools_count": 28,
+      "verified": [
+        "two agents online",
+        "hub msg -> ACK",
+        "hub_queue -> slot 681c6e91 + card ce31ad6b",
+        "hub-claim (coder)",
+        "task-complete ce31ad6b -> qa_review",
+        "task-approve -> closed qa_passed=True"
+      ],
+      "caveat": "task tools use ledger card id, not work-queue slot id"
+    },
+    "s3_s4_validated": {
+      "date": "2026-12-20",
+      "s3": [
+        "web-ui HTTP 200 (title kollab // assistant)",
+        "attach TUI",
+        "hub feed needs TTY -> use hub capture"
+      ],
+      "s4": [
+        "migration: event/source_registry CHECK += kollab; fixed views event_old->event",
+        "mg_kollab_ingest.py: 52 sessions / 378 events",
+        "mg_build l1 --source kollab: 251 L1",
+        "l2: 1 candidate",
+        "memory.propose 218 -> approve -> memory 76",
+        "memory.search hit id 76; injection 401"
+      ]
+    },
+    "p0_tooling": {
+      "date": "2026-12-20",
+      "mode_script": "scripts/mg_kollab_mode.py (status|solo|multi)",
+      "acceptance": "scripts/mg_acceptance.py -> ACCEPTANCE_OK (8/8)",
+      "s4_task": "MemoryGate-KollabS4 every 30min -> runtime/scripts/mg_kollab_s4.py",
+      "fts_integrity": "EVENT_FTS_INTEGRITY_OK 1.8s"
+    },
+    "p1_p2": {
+      "date": "2026-12-20",
+      "multi_agent_memory": "injections 402 reviewer / 403 coder",
+      "real_code_task": "task.py bug a-b -> a+b -> output 5; CODER-CODE-OK, REVIEW-CODE-OK",
+      "hub_ask": "not in local native tool registry (acp/relay only)",
+      "review": "L2C-c386.. -> human_reviewed/accepted",
+      "titles": "18 empty -> sessionId fallback",
+      "runbook": "RUNBOOK.md"
+    },
+    "closure_20261220": {
+      "hub_ask": "ACP/relay only; local substitute hub-msg + task ledger",
+      "web_ui_browser_level": "headless Chrome screenshot OK (webui_headless2.png); CUA app approval timed out",
+      "real_task_rerun": "calc.py mean fixed, 4.0, 0 memory.propose, CODER-CODE2-OK"
+    },
+    "round3": {
+      "e2e": "mg_e2e.py E2E_OK (S1 75.9s PASS, S2 PASS)",
+      "autocapture_review": "77-80 rolled back (2 batches)",
+      "directed": "TaskLedger.create 91e95469 assignee reviewer -> qa_review",
+      "real_tasks": "5 tasks: first-pass 2/5, after retry 5/5",
+      "s4_expand": "kollab sessions +5, L1 371, L2 new 0",
+      "bench": "10 memory.search median 1720ms avg 2740ms"
+    },
+    "s4_relaxed": {
+      "date": "2026-12-20",
+      "flag": "mg_build.py l2 --relaxed",
+      "claim_type": "L2_CANDIDATE_KOLLAB",
+      "new_candidates": 19,
+      "claims_total": 466,
+      "regra": "kollab assistant 80-1200, junk-prefix filtered, pending_review"
+    },
+    "fullchain_20261220_2005": {
+      "acceptance_full": "9/9",
+      "wiring": "4/4",
+      "e2e_fix": "S2 uses fresh hub dir review_tmp/e2e_hub_<ts>",
+      "e2e_last": "S1 84.4s PASS; S2 PASS (fresh hub) E2E_OK",
+      "s4_after": "L1 485, claims 482 (relaxed +11)",
+      "warning": "auto-capture new auto_session 81-90 again"
+    },
+    "round4_cleanup": {
+      "hub_cleanup": "mg_hub_cleanup.py reset archived 8 files",
+      "auto_session": "disabled; rolled back 81-90",
+      "prompt": "v2 strengthened (exact DONE)",
+      "e2e": "E2E_OK S1 87.9s PASS, S2 PASS after cleanup"
+    },
+    "optimization_20261221": {
+      "backup": "pre_opt_backup_20261221 (sqlite backup 3 dbs, integrity ok)",
+      "extraction": "mg_extract.py L2_EXTRACTED x2 pending_review; mg_edit_decide.py hints ADD",
+      "retrieval_eval": {
+        "n": 33,
+        "hit@1": 0.9697,
+        "recall@5": 0.8919,
+        "recall@10": 0.904,
+        "mrr": 0.9848,
+        "latency_p50_ms": 1243,
+        "p95_ms": 1334,
+        "hybrid_off_hit@1": 0.697
+      },
+      "ecosystem": "mg_mcp_snippets.py (8 clients), mg_client.py SDK, examples langgraph+crewai",
+      "tracked_added": 7
+    },
+    "quality_gate_20261221": {
+      "hard_eval_n": 30,
+      "hard_baseline_hit@1": 0.6333,
+      "hard_baseline_mrr": 0.7694,
+      "hard_after_alias_hit@1": 0.6667,
+      "hard_after_alias_mrr": 0.8028,
+      "easy_after_alias": {
+        "hit@1": 0.9697,
+        "recall@5": 0.8808,
+        "mrr": 0.9848
+      },
+      "gate": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "labels": 47,
+        "keep": 2,
+        "drop": 45
+      },
+      "applied_rejected_by_gate": 45
+    },
+    "wrapup_20261221_0930": {
+      "alias_ablation": "all/none/without-13 all identical hit@1 .6667 MRR .8028 (alias only in lexical fallback)",
+      "correction": "earlier alias improvement was cold-start confound",
+      "latency_root_cause": "bge-m3 unloaded after idle (OLLAMA_KEEP_ALIVE=1h) -> cold load ~50s",
+      "latency_fix": "embed keep_alive 24h + eval warmup -> p50 753 / p95 789 / max 904 ms",
+      "approved_from_extracted": {
+        "344": 202,
+        "345": 203
+      }
+    },
+    "next_round_20261221_0955": {
+      "supersede": "mg_supersede.py, corrects= tested in temp copy (proposal 346 -> memory 204; old1 superseded_by 204)",
+      "duplicate_rate": "47 candidates: 4 near-dup pairs (8.5%), gate-kept 2: 0%",
+      "llm_judge": "mg_llm_judge.py; 12 labeled: 12/12 agreement",
+      "hard45": {
+        "hit@1": 0.7556,
+        "recall@5": 0.9778,
+        "mrr": 0.8537,
+        "p50_ms": 839,
+        "p95_ms": 2159
+      }
+    },
+    "final_four_20261221_1015": {
+      "alias_rrf": "negative; reverted; hard45 hit@1 .7556/MRR .8537 restored",
+      "ttfs_cold": "9.07s (import .03 + search 9.04, after ollama stop bge-m3; new query)",
+      "langchain_mcp_adapters": "0.3.2 installed; 9 tools; memory.search hits OK (env must merge os.environ)",
+      "crewai": "1.15.54 installed; BaseTool 2 [21,11]; crew kickoff OK",
+      "llm_judge_in_gate": "mg_quality_gate --llm: 47 labels precision 1.0 / recall 1.0",
+      "not_done": "PyPI package, MCP registry"
+    },
+    "rerank_20261221_1035": {
+      "alpha": 0.01,
+      "feature": "char-bigram overlap(q,content)",
+      "dev_mrr": [
+        0.8623,
+        0.9058
+      ],
+      "test_mrr": [
+        0.8447,
+        0.8712
+      ],
+      "all_mrr": [
+        0.8537,
+        0.8889
+      ],
+      "hard45_hit@1": 0.8222,
+      "p50_ms": 704,
+      "p95_ms": 736,
+      "easy": {
+        "hit@1": 0.9697,
+        "mrr": 0.9848,
+        "recall@5": 0.8758
+      }
+    },
+    "m4_m5_hard105_20261221": {
+      "m4": {
+        "proposal": 359,
+        "memory": 217,
+        "injections": [
+          1604,
+          1605
+        ],
+        "policy_rule_added": "remote-DYZ"
+      },
+      "m5": {
+        "bundle_records": 233,
+        "applied": 3,
+        "federated_ids": [
+          202,
+          203,
+          217
+        ],
+        "idempotent": true,
+        "bugfix": "mg_federate.cmd_import seal_ok()"
+      },
+      "hard105": {
+        "all_hit@1": 0.9143,
+        "all_mrr": 0.9476,
+        "test60_hit@1": 0.9833,
+        "test60_mrr": 0.9917,
+        "test60_norerank_hit@1": 0.95
+      }
+    },
+    "m0_m1_m2_20261221": {
+      "m0": "PASS (network dyz-default-workspace-net via kollabor.ai; devices dyz-default-workspace + dyz-device2; trust open)",
+      "m1": "PASS msg/where/capture (remote replied M1-ACK); broadcast scope network unconfirmed",
+      "m2": "BLOCKED: work-queue is local per device; no cross-device queue sync in kollab 0.33",
+      "device2_sim": "separate HOME C:\\Users\\dengy\\.kollab-device2 (new machine key)"
+    },
+    "m2_message_based_20261221": {
+      "task_id": "M2MSG-20261221-01",
+      "from": "coder",
+      "to": "reviewer@dyz-device2",
+      "ack": "M2-ACK-01 已收到任务",
+      "thread": "2e22b985525f4981815a683369a3069f",
+      "status": "PASS (message-based task); work-queue cross-device still blocked"
+    },
+    "real_second_machine_20261221": {
+      "device": "dyz-2026-12-20-21-05-15",
+      "agent": "reviewer",
+      "m0": "PASS",
+      "m1": "PASS (2x M1-REAL-ACK; host->second failed: no provider on second)",
+      "m4": {
+        "proposal": 382,
+        "memory": 240,
+        "approval_id": 45
+      },
+      "offer_id": "4d0513955734177276437588607bd7d1"
+    },
+    "dedupe_20261221": {
+      "build_dedupe": "mg_build.build_l2_kollab_relaxed (canon hash + bigram Jaccard>=.85)",
+      "rebuild_copy": {
+        "new_candidates": 44,
+        "dup_skipped": 3,
+        "dup_rate": 0.0
+      },
+      "cleanup": {
+        "marked": 3,
+        "status": "rejected_duplicate"
+      },
+      "after": {
+        "candidates_effective": 47,
+        "pairs": 0,
+        "dup_rate": 0.0,
+        "raw_pairs_incl_marked": 4
+      }
+    },
+    "hard84_llm_20261221": {
+      "n": 84,
+      "model": "qwen3-8b-16k",
+      "overlap_median": 0.217,
+      "hit@1": 0.869,
+      "recall@5": 0.9643,
+      "recall@10": 0.9762,
+      "mrr": 0.9157,
+      "no_rerank_hit@1": 0.8333,
+      "no_rerank_mrr": 0.8929,
+      "p50": 858,
+      "p95": 941
+    },
+    "easy_guard_20261221": {
+      "on": {
+        "hit@1": 0.9697,
+        "recall@10": 0.8788,
+        "mrr": 0.9848
+      },
+      "off": {
+        "hit@1": 0.9394,
+        "recall@10": 0.8788,
+        "mrr": 0.9697
+      },
+      "conclusion": "rerank not the cause; data drift; no guard applied"
+    },
+    "ttfs_clean_20261221": {
+      "trials": [
+        11.72,
+        10.28,
+        9.94
+      ],
+      "median_s": 10.3,
+      "init_s": 0.42,
+      "warm_second_s": 0.68,
+      "hits": 2,
+      "semantic": true,
+      "embed_cache_entries_rebuilt": 207,
+      "target_s": 300,
+      "status": "OK"
+    },
+    "labels_v2_20261221": {
+      "n": 82,
+      "keep": 28,
+      "drop": 54,
+      "rule_gate": {
+        "tp": 28,
+        "fp": 5,
+        "fn": 0,
+        "tn": 49,
+        "precision": 0.848,
+        "precision_ci95": [
+          0.691,
+          0.933
+        ],
+        "recall": 1.0
+      },
+      "llm_vs_human": {
+        "agree": 29,
+        "n": 35,
+        "kappa": 0.551
+      },
+      "new_pending_after_gate": 1
+    },
+    "trust_v1_20261221": {
+      "formula": "0.30*ev + 0.15*reconf + 0.15*prov + 0.20*cites + 0.10*mentions + 0.05*pinned + 0.05*clean",
+      "distribution": {
+        "n": 205,
+        "min": 0.05,
+        "median": 0.05,
+        "max": 0.5
+      },
+      "ranking_test": "NEGATIVE (h84 beta .005: .881 -> .8452); not integrated in ranking"
+    },
+    "graph_expansion_20261221": {
+      "status": "skipped - no graph edges",
+      "memory_derived_from_nonnull": 0,
+      "claim_support": 499,
+      "items_with_claims": 496,
+      "items_total": 66760,
+      "items_gt1_claims": 2
+    },
+    "currency_20261221": {
+      "script": "scripts/mg_currency_check.py",
+      "prod": {
+        "live": 205,
+        "current": 205,
+        "superseded": 0,
+        "expired": 0
+      },
+      "stale": 41,
+      "stale_all_erased": true,
+      "test_supersede": {
+        "id": 1,
+        "status": "superseded",
+        "chain": [
+          1,
+          204
+        ],
+        "successor": 204
+      }
+    },
+    "supersede_prod_20261221": {
+      "old": 17,
+      "new": 249,
+      "proposal": 391,
+      "approval_id": 46,
+      "valid_to": "2026-12-21T07:04:36Z",
+      "superseded_by": 249,
+      "currency": "17 → superseded chain [17,249]",
+      "stale": 42
+    },
+    "locomo_selfrun_20261221": {
+      "sample": "conv-26",
+      "sessions": 19,
+      "turns": 419,
+      "qa": 199,
+      "anyhit@1": 0.362,
+      "anyhit@5": 0.578,
+      "anyhit@10": 0.628,
+      "anyhit@20": 0.678,
+      "recall@5": 0.538,
+      "recall@10": 0.588,
+      "recall@20": 0.634,
+      "note": "self-run evidence recall only; not comparable to official answer-accuracy"
+    },
+    "scale_20261221": {
+      "10k": {
+        "p50": 2719,
+        "p95": 10414
+      },
+      "100k": {
+        "p50": 13655,
+        "p95": 17000
+      },
+      "conc_10k": {
+        "8w_qps": 2.8,
+        "16w_qps": 3.9
+      },
+      "conc_100k": {
+        "8w_qps": 0.2,
+        "16w": "timeout 120s"
+      },
+      "bottleneck": "hybrid=1 14.28s vs hybrid=0 3.21s @100k (semantic dominates)",
+      "status": "NOT met"
+    },
+    "embed_chunk_fix_20261221": {
+      "root_cause": "ollama /api/embed 400-text batch HTTP 400",
+      "fix": "retrieval_sidecar._embed_texts chunk MEMORY_GATE_EMBED_BATCH=64",
+      "before": {
+        "100k_p50": 13655,
+        "100k_p95": 17000,
+        "100k_8w_qps": 0.2
+      },
+      "after": {
+        "100k_p50": 3170,
+        "100k_p95": 3274,
+        "100k_8w_qps": 1.0,
+        "100k_8w_p95": 9965
+      },
+      "loco_after": 0.623,
+      "pending_after": 0
+    }
+  }
+}

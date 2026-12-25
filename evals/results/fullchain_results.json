@@ -1,0 +1,235 @@
+{
+ "metric_kind": "full-chain end-to-end verification (R1-R5)",
+ "generated_at": "2026-12-26 01:36:57",
+ "layers": {
+  "L1_acceptance": [
+   {
+    "name": "acceptance_13",
+    "pass": true,
+    "detail": "ACCEPTANCE_OK (13/13)",
+    "metric_kind": "acceptance",
+    "ms": 12968.6
+   },
+   {
+    "name": "selftest_7",
+    "pass": true,
+    "detail": "SELFTEST_ALL OK (7 checks)",
+    "metric_kind": "selftest",
+    "ms": 7986.4
+   },
+   {
+    "name": "clients_5_new",
+    "pass": true,
+    "detail": "CLIENTS_NEW_OK",
+    "metric_kind": "client_handshake",
+    "ms": 1783.5
+   },
+   {
+    "name": "eval_gates_5",
+    "pass": true,
+    "detail": "EVAL_GATE_OK locomo_anyhit10[retrieval]=0.7337>=0.70; longmem_sub_hit10[retrieval]=0.9574>=0.90; collabmem_probe[deterministic]=0.8226>=0.80; c6_base_cov[coverage]=0.9224>=0.90; longmem_s500_any10[retrieval]=0.9040>=0.85",
+    "metric_kind": "eval_gate",
+    "ms": 77.5
+   },
+   {
+    "name": "eval_manifest",
+    "pass": true,
+    "detail": "EVAL_MANIFEST_OK n=28 (datasets=16 bundled=12)",
+    "metric_kind": "integrity",
+    "ms": 415.0
+   },
+   {
+    "name": "latency_gate",
+    "pass": true,
+    "detail": "LATENCY_100K_OK n=10 p50=624ms p95=679ms max=679ms gates p50<=1200 p95<=2000",
+    "metric_kind": "latency",
+    "ms": 7057.0
+   },
+   {
+    "name": "eval_judge",
+    "pass": true,
+    "detail": "EVAL_CONTRACT_OK",
+    "metric_kind": "contract",
+    "ms": 2340.6
+   }
+  ],
+  "L2_three_stores": [
+   {
+    "name": "store_status",
+    "pass": true,
+    "detail": "events=278028 items=149325 memories=415",
+    "metric_kind": "three_store_status",
+    "ms": 150.1
+   },
+   {
+    "name": "rebuild_dry_run",
+    "pass": true,
+    "detail": "REBUILD_DRY_RUN pass --yes to execute",
+    "metric_kind": "derived_rebuild_dry_run",
+    "ms": 99.9
+   }
+  ],
+  "L3_governance_loop": [
+   {
+    "name": "propose",
+    "pass": true,
+    "detail": "proposal_id=562",
+    "metric_kind": "proposal",
+    "ms": 0
+   },
+   {
+    "name": "default_deny",
+    "pass": true,
+    "detail": "ERROR: E_POLICY_DENY: no write rule for agent 'unauthorized-agent' on 'notes/fullchain/fullchain-1798220250-deny'",
+    "metric_kind": "policy_deny",
+    "ms": 0
+   },
+   {
+    "name": "atomicity",
+    "pass": true,
+    "detail": "ERROR: E_NOT_ATOMIC: spans 3 lines; one claim per memory. Pass allow_long_content=true to store it anyway, or split it i",
+    "metric_kind": "atomicity",
+    "ms": 0
+   },
+   {
+    "name": "approve",
+    "pass": true,
+    "detail": "{'memory_id': 419, 'status': 'approved', 'tier': 'L1', 'md_path': 'C:\\\\Users\\\\dengy\\\\AppData\\\\Local\\\\Temp\\\\mg_fullchain_n1xjizpr\\\\data\\\\markdown\\\\notes_fullchai",
+    "metric_kind": "approval",
+    "ms": 0
+   },
+   {
+    "name": "search_after_approve",
+    "pass": true,
+    "detail": "returned=2 hit=True",
+    "metric_kind": "retrieval",
+    "ms": 0
+   },
+   {
+    "name": "forget",
+    "pass": true,
+    "detail": "{'mode': 'hard', 'affected': [419], 'layers': ['sqlite', 'fts', 'markdown', 'injections', 'decisions', 'exports'], 'semantics': 'physical deletion of the layers",
+    "metric_kind": "erasure",
+    "ms": 0
+   },
+   {
+    "name": "forget_verify",
+    "pass": true,
+    "detail": "{'verified': True, 'checks': {'sqlite': True, 'fts': True, 'markdown': True, 'injections': True, 'decisions': True, 'exports': True}, 'proof_sha256': '94ff83d44",
+    "metric_kind": "erasure_verify",
+    "ms": 0
+   },
+   {
+    "name": "erasure_proof_verify",
+    "pass": true,
+    "detail": "{'signature_valid': True, 'proof_sha256': '94ff83d44caa1552812b1b4a2bc550f9ff4c838c72b4a2408a27947a03ea5dc9', 'verified_claim': True, 'verified_with': 'server_k",
+    "metric_kind": "erasure_proof",
+    "ms": 0
+   }
+  ],
+  "L4_plugins": [
+   {
+    "name": "plugins_enabled_4",
+    "pass": true,
+    "detail": "enabled=4",
+    "metric_kind": "plugin_registry",
+    "ms": 73.0
+   },
+   {
+    "name": "identity_4_state",
+    "pass": true,
+    "detail": "valid=True forged=bad_signature missing=malformed_token",
+    "metric_kind": "identity_token",
+    "ms": 0
+   },
+   {
+    "name": "dreaming_scan",
+    "pass": true,
+    "detail": "  drop         crys-102   junk_prefix",
+    "metric_kind": "propose_only_bridge",
+    "ms": 163.8
+   },
+   {
+    "name": "hub_status_probe",
+    "pass": true,
+    "detail": "enrolled=False fail_closed=True (status probe, no enrolment required)",
+    "metric_kind": "hub_control",
+    "ms": 69.5
+   },
+   {
+    "name": "llm_guard",
+    "pass": true,
+    "detail": "ollama_up=true (embedded in HTTP daemon)",
+    "metric_kind": "watchdog",
+    "ms": 383.0
+   },
+   {
+    "name": "plugin_toggle",
+    "pass": true,
+    "detail": "disable/enable roundtrip",
+    "metric_kind": "plugin_lifecycle",
+    "ms": 160.7
+   }
+  ],
+  "L5_transports": [
+   {
+    "name": "stdio_launcher",
+    "pass": true,
+    "detail": "lines=3 rc=0",
+    "metric_kind": "stdio_mcp",
+    "ms": 0
+   },
+   {
+    "name": "mcp_2026_07_28_http",
+    "pass": true,
+    "detail": "MG_HTTP_PROBE_OK protocol=2026-07-28 tools=12 build=0ad4920b3e56 content=1 auth_fail_closed=True max_concurrency=50",
+    "metric_kind": "stateless_http",
+    "ms": 367.9
+   }
+  ],
+  "L6_ops": [
+   {
+    "name": "install_ps1_status",
+    "pass": true,
+    "detail": "  STATUS_OK",
+    "metric_kind": "install_entry",
+    "ms": 2478.1
+   },
+   {
+    "name": "doctor",
+    "pass": true,
+    "detail": "DOCTOR_OK (fail=0 warn=1)",
+    "metric_kind": "doctor",
+    "ms": 2008.2
+   },
+   {
+    "name": "backup_list",
+    "pass": true,
+    "detail": "backup-20261225-234242     2026-12-25 23:42:42    16875520 B  auto",
+    "metric_kind": "backup",
+    "ms": 114.0
+   },
+   {
+    "name": "checkpoint_list",
+    "pass": true,
+    "detail": "phase1-test                2026-12-23 23:28:56  build=4fd377354531 files=111 581169 B",
+    "metric_kind": "checkpoint",
+    "ms": 139.6
+   },
+   {
+    "name": "chain_incident_check",
+    "pass": true,
+    "detail": "}",
+    "metric_kind": "audit_chain_monitor",
+    "ms": 745.9
+   }
+  ]
+ },
+ "summary": {
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "verdict": "FULLCHAIN_OK"
+ }
+}

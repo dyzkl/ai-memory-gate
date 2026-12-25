@@ -1,0 +1,328 @@
+{
+ "metric_kind": "same-task dual-run retrieval hit@10 (real Kollab CrystalStore.nudge vs memory-gate memory.search)",
+ "caveat": "Kollab live vault was empty on this host; corpus was reconstructed from 40 production governed memories (auto_session=0) into Kollab's real CrystalStore. Kollab nudge is keyword-only; no hybrid/vector. memory-gate additionally hides auto_session rows by default (governance feature); excluded from the shared comparable corpus.",
+ "n": 40,
+ "manual_zh_keywords": true,
+ "zh_content_kw": false,
+ "kollab_hit10": 0.45,
+ "memory_gate_hit10": 1.0,
+ "by_lang": {
+  "zh": {
+   "kollab": 0,
+   "mg": 20,
+   "n": 20
+  },
+  "en": {
+   "kollab": 18,
+   "mg": 20,
+   "n": 20
+  }
+ },
+ "kollab_avg_latency_ms": 0.3,
+ "memory_gate_avg_latency_ms": 769.3,
+ "memory_gate_avg_tokens": 571.0,
+ "governance_probes": {
+  "role_acl_field": {
+   "kollab": "CrystalEntry fields=id,date,keywords,summary,body",
+   "memory_gate": "role filter + default deny + 8 restricted policy rules"
+  },
+  "erasure_proof": {
+   "kollab": "CrystalStore.delete_entry() removes entry; no offline verifiable proof",
+   "memory_gate": "erasure proof + verify_offline.py + hash chain"
+  },
+  "current_value_supersede": {
+   "kollab": "update_entry overwrites; no superseded_by/tombstone",
+   "memory_gate": "superseded_by + value-level tombstone + bitemporal valid_at/tx_at"
+  },
+  "chinese_retrieval": {
+   "kollab": "extract_keywords('治理 共享记忆 审批')=[] ; tokenize() is ASCII-only -> zh query yields [] -> nudge returns [] even with manual zh content keywords ; NUDGE_MIN_SCORE=1.0",
+   "memory_gate": "CJK trigram FTS + bge-m3 hybrid"
+  },
+  "identity": {
+   "kollab": "agent@device assigned by hub",
+   "memory_gate": "self-asserted caller (authenticated:false) + ssh bound agent=remote-DYZ"
+  }
+ },
+ "rows": [
+  {
+   "id": 2,
+   "lang": "zh",
+   "query": "额度触顶自动切",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 3,
+   "lang": "zh",
+   "query": "静态分数不得作为删除依据",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 6,
+   "lang": "zh",
+   "query": "后端离线时静默降级为字面",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 7,
+   "lang": "zh",
+   "query": "顺序颠倒会导致现网提案审批链全部中断",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 8,
+   "lang": "zh",
+   "query": "检索命中也无法证明有用",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 9,
+   "lang": "zh",
+   "query": "向量通道不可用时报",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 10,
+   "lang": "zh",
+   "query": "审批行在哈希链上不可删",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 12,
+   "lang": "zh",
+   "query": "并发时其他进程写入改变了状态",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 13,
+   "lang": "zh",
+   "query": "刚才自审批测试留下了一条",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 15,
+   "lang": "zh",
+   "query": "它检查的是响应中是否含",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 16,
+   "lang": "zh",
+   "query": "因此阈值扫描必须每个配置重启进程",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 18,
+   "lang": "zh",
+   "query": "真实语义路径确实起来了",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 25,
+   "lang": "zh",
+   "query": "仓库中不存在",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 26,
+   "lang": "zh",
+   "query": "记录不一致却计为",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 27,
+   "lang": "zh",
+   "query": "需要执行三个修复",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 29,
+   "lang": "zh",
+   "query": "说明模型主文件已下载",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 30,
+   "lang": "zh",
+   "query": "不安装任何外部技能作为主力",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 32,
+   "lang": "zh",
+   "query": "架构依赖与安全增强拒绝",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 33,
+   "lang": "zh",
+   "query": "你的技能在上一轮评估中",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 34,
+   "lang": "zh",
+   "query": "变更可归纳为三类",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 273,
+   "lang": "en",
+   "query": "Slot ID Validation is Critical for Cross-Agent",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 274,
+   "lang": "en",
+   "query": "via Coordinator 4 Agent Coordination via Coordinator",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 275,
+   "lang": "en",
+   "query": "Minimalist Fixes with Explicit Output Validation 1",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 276,
+   "lang": "en",
+   "query": "Criticality in Memory Operations 1 Session Parameter",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 277,
+   "lang": "en",
+   "query": "Limitations 3 Cross-Agent Broadcast Limitations While hub_broadcast",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 278,
+   "lang": "en",
+   "query": "for Contextual Clarity 4 Threaded Messaging for",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 279,
+   "lang": "en",
+   "query": "Safe File Operations Require Context-Aware Glob Patterns",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 280,
+   "lang": "en",
+   "query": "Require Pre-Checks 3 State-Sensitive Operations Require Pre-Checks",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 282,
+   "lang": "en",
+   "query": "via Ledger Checks 3 Error Handling via",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 283,
+   "lang": "en",
+   "query": "for Direct Commands Over Explained Actions 3",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 284,
+   "lang": "en",
+   "query": "Misleading Documentation Triggers Confusion Insight 2 Misleading",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 285,
+   "lang": "en",
+   "query": "Parameter Precision in Tool Calls Insight 4",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 287,
+   "lang": "en",
+   "query": "Clear Task Descriptions Reduce Ambiguity in Code",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 288,
+   "lang": "en",
+   "query": "Insight 1 Queuing Mechanisms for Offline Agents",
+   "kollab_hit10": false,
+   "mg_hit10": true
+  },
+  {
+   "id": 289,
+   "lang": "en",
+   "query": "Insight 3 Explicit Validation Post-Code Edits Direct",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 290,
+   "lang": "en",
+   "query": "User-Driven Task Prioritization Over Coordinator-Initiated Work Insight",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 291,
+   "lang": "en",
+   "query": "Ledger Checks Serve as Debugging Safeguards Insight",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 292,
+   "lang": "en",
+   "query": "Signals as Workflow Anchors 2 Task Completion",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 293,
+   "lang": "en",
+   "query": "Offline Agent States Require Robust Message Queuing",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  },
+  {
+   "id": 294,
+   "lang": "en",
+   "query": "in Debugging 5 Error Contextualization in Debugging",
+   "kollab_hit10": true,
+   "mg_hit10": true
+  }
+ ]
+}

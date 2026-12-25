@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: ai-memory-gate
+Version: 0.39.0
+Summary: Multi-agent shared memory (conversation + knowledge + memory stores), MCP, stdlib only; propose/approve gate, audit chain, verifiable erasure.
+Requires-Python: >=3.10
+License-File: LICENSE
+Dynamic: license-file

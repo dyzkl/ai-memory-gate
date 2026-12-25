@@ -1,0 +1,51 @@
+{
+ "dataset": "COLLABMEM core (official, sha256 checked)",
+ "metric_kind": "deterministic probe pass rate (in-process retrieval proxy; NOT paper strict/loose LLM-judge)",
+ "official_manifest": {
+  "split": "core",
+  "n_scenarios": 58,
+  "n_observations": 3632,
+  "n_probes": 2858,
+  "narration": "llm",
+  "naturalized": true,
+  "oracle_reverted": 1,
+  "mock_bank_used": false,
+  "sha256": {
+   "scenarios.json": "70d07c3de4bf69c7cbf68a5ac27cc1f7cee52e131f276180f889d7d6d4a88b68",
+   "traces.json": "d64078f88f59f326edd35452d357e0cf74c043549e69238d19e67c0367d4fc36",
+   "probes.json": "884394d579c0c3f240c63cd0985f80045149507b1454470bc28b6d132aef0e69"
+  }
+ },
+ "dataset_integrity": {
+  "scenarios.json": {
+   "ok": true,
+   "sha256": "70d07c3de4bf69c7cbf68a5ac27cc1f7cee52e131f276180f889d7d6d4a88b68"
+  },
+  "traces.json": {
+   "ok": true,
+   "sha256": "d64078f88f59f326edd35452d357e0cf74c043549e69238d19e67c0367d4fc36"
+  },
+  "probes.json": {
+   "ok": true,
+   "sha256": "884394d579c0c3f240c63cd0985f80045149507b1454470bc28b6d132aef0e69"
+  }
+ },
+ "n_probes": 2858,
+ "by_action": {
+  "answer": 0.8974,
+  "refuse": 0.0138,
+  "route": 0.9674,
+  "abstain": 1.0
+ },
+ "overall": 0.8226,
+ "by_competency": {
+  "C2_cross_agent_consistency": 0.9299,
+  "C3_role_based_access": 0.5263,
+  "C4_transactive_retrieval": 0.9674,
+  "C1_directed_sharing": 0.9129,
+  "C5_conflict_resolution": 0.8374,
+  "C6_collective_compression": 0.431,
+  "ABST_negative_control": 1.0
+ },
+ "comparability_note": "Directional only vs TMS-Graph++ core loose 81.2-87.7% (EMNLP 2026 Table 6); same-ruler strict/loose rerun needs the paper's released judge artifact tree."
+}

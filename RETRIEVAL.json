@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "MEMORY_GATE_EMBED_MIN_COS": "0.45",
+  "MEMORY_GATE_EMBED_MARGIN": "0.0",
+  "updated": "2026-12-16",
+  "_note": "Single source of truth; mg_cli reads this, mg_tune patches configs."
+}

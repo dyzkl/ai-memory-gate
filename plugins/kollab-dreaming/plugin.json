@@ -1,0 +1,8 @@
+{
+ "id": "kollab-dreaming",
+ "name": "Kollab Dreaming Bridge",
+ "version": "1.0.0",
+ "entry": "mg_crystal_bridge.py",
+ "description": "crystallized.md -> propose-only candidate bridge",
+ "default_enabled": true
+}

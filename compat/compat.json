@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-25",
+  "purpose": "R8.4 upgrade guard: pinned versions + expected surface of the composed mature products",
+  "external": {
+    "kollab": {
+      "pin": "0.35.0",
+      "probe": {"kind": "dist_glob", "pattern": "~/.kollab-venv*/Lib/site-packages/kollab-*.dist-info"},
+      "assertions": ["plugins.hub.crystal_store.CrystalStore.get_all"],
+      "watch": ["https://github.com/kollaborai/kollab/blob/main/CHANGELOG.md"],
+      "expected_surface": ["agent runtime + hub (443)", "skills / plugins / MCP registration", "per-agent stream.jsonl"]
+    },
+    "fava-trails": {
+      "pin": "0.9.4",
+      "probe": {"kind": "dist", "dist": "fava-trails"},
+      "watch": ["https://pypi.org/pypi/fava-trails/json"],
+      "expected_surface": ["draft -> reviewer -> approved -> supersede", "recall", "history"]
+    },
+    "hindsight-all": {
+      "pin": "",
+      "probe": {"kind": "dist", "dist": "hindsight-all"},
+      "watch": ["https://pypi.org/pypi/hindsight-all/json"],
+      "expected_surface": ["retain", "recall", "reflect", "world/experience/observation/opinion"]
+    },
+    "superlocalmemory": {
+      "pin": "4.1.20",
+      "probe": {"kind": "npm_global", "package": "superlocalmemory"},
+      "watch": ["https://registry.npmjs.org/superlocalmemory"],
+      "expected_surface": ["slm setup", "verified erasure", "policy registry"]
+    }
+  }
+}

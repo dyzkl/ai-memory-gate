@@ -1,0 +1,8 @@
+{
+ "id": "llm-guard",
+ "name": "LLM Guard",
+ "version": "1.0.0",
+ "entry": "mg_llm_guard.py",
+ "description": "Ollama watchdog + warm bge-m3",
+ "default_enabled": true
+}

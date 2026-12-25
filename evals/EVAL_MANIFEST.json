@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-26 01:38:03",
+  "note": "Eval datasets stay in review_tmp (big ones like longmemeval 264MB are NOT copied); this manifest anchors them by sha256. The 4 gate results are bundled under evals/results/.",
+  "datasets": [
+    {
+      "name": "locomo10.json",
+      "path": "review_tmp/locomo10.json",
+      "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+      "bytes": 2805274
+    },
+    {
+      "name": "longmemeval_s_cleaned.json",
+      "path": "review_tmp/longmemeval_s_cleaned.json",
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "bytes": 277383467
+    },
+    {
+      "name": "collabmem_core_traces.json",
+      "path": "review_tmp/collabmem_core_traces.json",
+      "sha256": "d64078f88f59f326edd35452d357e0cf74c043549e69238d19e67c0367d4fc36",
+      "bytes": 5562334
+    },
+    {
+      "name": "collabmem_core_probes.json",
+      "path": "review_tmp/collabmem_core_probes.json",
+      "sha256": "884394d579c0c3f240c63cd0985f80045149507b1454470bc28b6d132aef0e69",
+      "bytes": 3439402
+    },
+    {
+      "name": "collabmem_core_scenarios.json",
+      "path": "review_tmp/collabmem_core_scenarios.json",
+      "sha256": "70d07c3de4bf69c7cbf68a5ac27cc1f7cee52e131f276180f889d7d6d4a88b68",
+      "bytes": 3831070
+    },
+    {
+      "name": "collabmem_core_traces_blob.json",
+      "path": "review_tmp/collabmem_core_traces_blob.json",
+      "sha256": "bbac2b614173d118cc6b2024249aa506e8a789cedf799188caccd1bb523b96c0",
+      "bytes": 7663976
+    },
+    {
+      "name": "collabmem_core_probes_blob.json",
+      "path": "review_tmp/collabmem_core_probes_blob.json",
+      "sha256": "cfcbc6511491033f9de4c66961655534319bf9dd36e6abe7f0a5893b4dd05ef2",
+      "bytes": 4739048
+    },
+    {
+      "name": "collabmem_contents.json",
+      "path": "review_tmp/collabmem_contents.json",
+      "sha256": "c24d8156ba101fbe115e6654a0b202e506731d5c86bf88e2a5b3061407b429b3",
+      "bytes": 6526
+    },
+    {
+      "name": "collabmem_data.json",
+      "path": "review_tmp/collabmem_data.json",
+      "sha256": "b834d7c8cca0a4305b9cfc92b67c6c6bedffdf4c2a51192a90ef3386c473d3e8",
+      "bytes": 6957
+    },
+    {
+      "name": "collabmem_repo.json",
+      "path": "review_tmp/collabmem_repo.json",
+      "sha256": "dff034fbeed2d5ed3eedf25d67ebc6bae37194824b420a702cc1f3b0664f93d9",
+      "bytes": 5569
+    },
+    {
+      "name": "retrieval_eval_set_v2_hard45.json",
+      "path": "review_tmp/retrieval_eval_set_v2_hard45.json",
+      "sha256": "df1de0c8cf16e4b366f095b359986dde95c1cbeea72eddb668fc53735d098cb8",
+      "bytes": 5985
+    },
+    {
+      "name": "retrieval_eval_set_v3_hard84_llm.json",
+      "path": "review_tmp/retrieval_eval_set_v3_hard84_llm.json",
+      "sha256": "fb5db3f33796ce081f8889e2d76479ad1979e463510e7b4218062fde0647507a",
+      "bytes": 15236
+    },
+    {
+      "name": "retrieval_eval_set_v3_hard105.json",
+      "path": "review_tmp/retrieval_eval_set_v3_hard105.json",
+      "sha256": "a8362c534f04bd9080bef338b567d99e06c535e6e4c8c467dd2573449ff65be2",
+      "bytes": 16559
+    },
+    {
+      "name": "retrieval_eval_set_v3_test60.json",
+      "path": "review_tmp/retrieval_eval_set_v3_test60.json",
+      "sha256": "9d67b3a63ef2e4eead510f0b7007ba9dfee72f25463db64656bf1e1d60798986",
+      "bytes": 10145
+    },
+    {
+      "name": "retrieval_eval_set_v3_test_normal.json",
+      "path": "review_tmp/retrieval_eval_set_v3_test_normal.json",
+      "sha256": "1b2b900086aef4e03f579f1235e90dff764467e37c066f387825ca63cca4518a",
+      "bytes": 9820
+    },
+    {
+      "name": "retrieval_eval_history.jsonl",
+      "path": "review_tmp/retrieval_eval_history.jsonl",
+      "sha256": "0cb37ab278687b582a45fcdc2c6784be2d15533fecc6ec979988235b2b3714ad",
+      "bytes": 9229
+    }
+  ],
+  "bundled_results": [
+    {
+      "name": "locomo_integrated_results.json",
+      "path": "evals/results/locomo_integrated_results.json",
+      "sha256": "015ff80a0bba2ec0078b66835317b2f0792da1dcc6dfb4c661b11b1d64b07592",
+      "bytes": 9644,
+      "metric_kind": "retrieval anyhit@10 (199 questions, NOT LLM-judged QA accuracy)"
+    },
+    {
+      "name": "longmem_eval_results.json",
+      "path": "evals/results/longmem_eval_results.json",
+      "sha256": "9ab79b0b8ad0570ec0223e2c18b83a3d6f9feec928b6226bb5d6f009b8c61f73",
+      "bytes": 9502,
+      "metric_kind": "retrieval recall@10 (47-question subset, NOT LLM-judged QA accuracy)"
+    },
+    {
+      "name": "collabmem_full_results.json",
+      "path": "evals/results/collabmem_full_results.json",
+      "sha256": "1dc18153c4c2be7b129bdc6f61576430fd0dd8e43a7898fa83c1f6907442f836",
+      "bytes": 336073,
+      "metric_kind": "deterministic probe pass rate (58 traces / 2858 probes, in-process retrieval proxy)"
+    },
+    {
+      "name": "c6_synth2_results.json",
+      "path": "evals/results/c6_synth2_results.json",
+      "sha256": "a0f3e20afc8c561aeb355a1380aedf0359a958a0afdcfc506f48caa118b9c48d",
+      "bytes": 45121,
+      "metric_kind": "evidence-token coverage + LLM semantic judge (116 questions)"
+    },
+    {
+      "name": "longmem_s_full_results.json",
+      "path": "evals/results/longmem_s_full_results.json",
+      "sha256": "8534fe417c6f0137afae5ec86351568fc6cbd062a43284c2db36061b487e6fb9",
+      "bytes": 124195,
+      "metric_kind": "retrieval recall_any@5/10/20 (500 questions, LongMemEval-S cleaned)"
+    },
+    {
+      "name": "collabmem_scorecard.json",
+      "path": "evals/results/collabmem_scorecard.json",
+      "sha256": "05db75593d5aa9f733debc052b69b184baabde522cd7f45ac5f5aa814c8fae15",
+      "bytes": 1685,
+      "metric_kind": "COLLABMEM per-action scorecard + official dataset sha256 integrity"
+    },
+    {
+      "name": "kollab_dual_run.json",
+      "path": "evals/results/kollab_dual_run.json",
+      "sha256": "e2990fbd19803614f0aa852d16c4ffd6944ec9a6e9d94ddaeea45ef4081573c5",
+      "bytes": 7880,
+      "metric_kind": "same-task dual-run retrieval hit@10 (real Kollab 0.33 CrystalStore.nudge vs memory-gate memory.search, 40 governed memories, 20 zh + 20 en)"
+    },
+    {
+      "name": "fullchain_results.json",
+      "path": "evals/results/fullchain_results.json",
+      "sha256": "6e132ccc8e64bd67b52ee0dacaa57dc70835ee8b5d40a8d0a7d5d2b85f3a45c1",
+      "bytes": 6344,
+      "metric_kind": "full-chain end-to-end verification (R1-R5): 6 layers / 29 checks across acceptance, three-store, isolated governance loop, plugins, dual transports, ops"
+    },
+    {
+      "name": "http_concurrency_results.json",
+      "path": "evals/results/http_concurrency_results.json",
+      "sha256": "969c2ca0b1f862719c74f943ecf6e42c59d26081f9522ff49d7201ff763ae76c",
+      "bytes": 1182,
+      "metric_kind": "stateless HTTP concurrency stress (20/50/100 concurrent, read-only mixed workload, pass rate + p50/p95 + chain no-new-breaks)"
+    },
+    {
+      "name": "middleware_results.json",
+      "path": "evals/results/middleware_results.json",
+      "sha256": "3e11d4226650e68684f2ff63000384c079294cc00517e26a36e5cf474d68e5bf",
+      "bytes": 1364,
+      "metric_kind": "AAIF governance middleware controls (7 checks: per-request auth, SEP-2243 header guard, SEP-414 trace, edge PDP default deny, downstream-agnostic proof, audit hash chain)"
+    },
+    {
+      "name": "derived_audit.json",
+      "path": "evals/results/derived_audit.json",
+      "sha256": "39a213b87ed069f0bdef9e7b14626b1acacaaf34bc7a9b37c493595626d78eba",
+      "bytes": 1643,
+      "metric_kind": "isolated derived knowledge.db audit (L1 coverage before/after, content_hash dup ratio, full incremental rebuild elapsed)"
+    },
+    {
+      "name": "conformance_results.json",
+      "path": "evals/results/conformance_results.json",
+      "sha256": "cc67d757240c50187e483259f61c67ff0282a79a9be39b78f700cb1b9a65f299",
+      "bytes": 1647,
+      "metric_kind": "MCP-GOV-1 governance conformance profile v0.1 (7 checks: trace context, trace propagation, auth fail-closed, header-body guard, edge PDP default deny, downstream-agnostic, audit hash chain)"
+    }
+  ],
+  "metric_kind_policy": "Every reported score must state metric_kind (retrieval vs LLM-judged QA), dataset size, and comparability caveats."
+}

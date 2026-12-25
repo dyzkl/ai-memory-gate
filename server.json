@@ -1,0 +1,24 @@
+{
+  "name": "ai-memory-gate",
+  "description": "Multi-agent shared memory: conversation store + knowledge store + governed memory store. 9 MCP tools (memory.search / conversation.search / knowledge.search / memory.propose / memory.approve / handoff.get / health.check / memory.admin / archive.status). Local-first, stdlib-only; propose/approve write gate, 21 hash chains, verifiable erasure, graded recall state.",
+  "version": "0.40.0",
+  "license": "MIT",
+  "transport": "stdio",
+  "server": {
+    "type": "stdio",
+    "command": "python",
+    "args": ["scripts/memory_gate_server.py"]
+  },
+  "tools": [
+    "memory.propose", "memory.approve", "memory.search", "health.check",
+    "handoff.get", "memory.admin", "conversation.search", "knowledge.search", "archive.status"
+  ],
+  "stores": {
+    "memory": "memory.db (governed memories: proposals/approvals/erasures; 21 chains)",
+    "conversation": "conversation.db (raw events + sessions; 4 sources)",
+    "knowledge": "knowledge.db (L1 items / L2 claims / L3 tags)"
+  },
+  "contract": "TOOLFACE_CONTRACT.json (9-tool input schema frozen v1; sha in file)",
+  "install": "uv pip install -e . ; memory-gate onboard",
+  "keywords": ["mcp", "memory", "shared-memory", "multi-agent", "governance", "audit", "erasure"]
+}

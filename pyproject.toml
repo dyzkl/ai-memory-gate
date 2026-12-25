@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-memory-gate"
+version = "0.40.0"
+description = "Multi-agent shared memory (conversation + knowledge + memory stores), MCP, stdlib only; propose/approve gate, audit chain, verifiable erasure."
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "ai-memory-gate contributors"}]
+readme = "README.md"
+keywords = ["mcp", "agent-memory", "governance", "propose-approve", "erasure-proof", "sqlite"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+    "Intended Audience :: Developers",
+]
+
+[project.scripts]
+memory-gate = "mg:main"
+mg = "mg:main"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+py-modules = [
+    "mg",
+    "chain_payloads",
+    "ed25519_mini",
+    "install_mcp",
+    "memory_gate_server",
+    "mg_access",
+    "mg_admin",
+    "mg_auto_ingest",
+    "mg_auto_session",
+    "mg_build",
+    "mg_chain_incident",
+    "mg_checkpoint",
+    "mg_cli",
+    "mg_client",
+    "mg_config",
+    "mg_config_render",
+    "mg_contract",
+    "mg_docs_check",
+    "mg_eval_fullchain",
+    "mg_eval_gate",
+    "mg_eval_http_concurrency",
+    "mg_eval_manifest",
+    "mg_gateway",
+    "mg_hooks",
+    "mg_http",
+    "mg_init",
+    "mg_install",
+    "mg_latency_gate",
+    "mg_llm_assist",
+    "mg_llm_judge",
+    "mg_mcp_launcher",
+    "mg_migrate",
+    "mg_ops",
+    "mg_pack",
+    "mg_eval_middleware",
+    "mg_evolve",
+    "mg_export_fava",
+    "mg_passport",
+    "mg_evidence_graph",
+    "mg_conformance",
+    "mg_replog",
+    "mg_kernel",
+    "mg_evidence_anchor",
+    "mg_server_ext_tools",
+    "mg_hindsight_adapter",
+    "mg_eval_store_derived",
+    "mg_middleware",
+    "mg_plugins",
+    "mg_quality_gate",
+    "mg_receipts",
+    "mg_review",
+    "mg_sanitize",
+    "mg_search",
+    "mg_service",
+    "mg_store",
+    "mg_sync",
+    "mg_uninstall",
+    "mg_upgrade",
+    "mg_verify_clients",
+    "mg_write_gate",
+    "retrieval_sidecar",
+    "selftest_all",
+    "selftest_v38_mcp_diagnostic",
+    "selftest_v38_mgcli",
+    "verify_offline",
+]
+[tool.setuptools.packages.find]
+where = ["scripts"]
+include = ["mgops*"]
+
+[tool.setuptools.data-files]
+"ai-memory-gate/skills" = ["skills/memory-gate/SKILL.md", "skills/memory-gate/selfcheck.md", "skills/memory-gate/policy.md"]
+"ai-memory-gate/config" = ["AGENTS.md", "ACCESS.json", "CLIENT_ENV.json", "CONFIG_TEMPLATE.json", "COMPAT.json", "RETRIEVAL.json", "TOOLFACE_CONTRACT.json", "server.json", "evals/EVAL_MANIFEST.json", "manifest.json"]

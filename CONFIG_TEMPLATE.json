@@ -1,0 +1,99 @@
+{
+  "format": "ai-memory-gate/config-template-v1",
+  "purpose": "Version-controlled, de-sensitized env contract for every client. Values marked PLACEHOLDER must be resolved at deploy time; real private keys, user home paths and API secrets NEVER enter git.",
+  "version": "0.40.0",
+  "updated": "2026-12-19",
+  "clients": {
+    "workbuddy": {
+      "source": "~/.workbuddy/mcp.json -> mcpServers.ai-memory-gate",
+      "transport": "stdio",
+      "env": {
+        "MEMORY_GATE_DATA_DIR": "<DATA_DIR>",
+        "MEMORY_GATE_TENANT": "default",
+        "MEMORY_GATE_REQUIRE_EXTERNAL_APPROVAL": "1",
+        "MEMORY_GATE_KEY_PATH": "<KEY_PATH>",
+        "MEMORY_GATE_HYBRID": "1",
+        "MEMORY_GATE_EMBED_CMD": "<PYTHON> <SKILL_DIR>/scripts/embed_ollama.py",
+        "MG_EMBED_MODEL": "bge-m3",
+        "MG_OLLAMA_URL": "http://127.0.0.1:11434",
+        "MEMORY_GATE_EMBED_MIN_COS": "0.45",
+        "MEMORY_GATE_EMBED_TIMEOUT": "120",
+        "MEMORY_GATE_EMBED_MARGIN": "0"
+      },
+      "placeholders": {
+        "<DATA_DIR>": "local data directory (contains memory.db + policy.json)",
+        "<KEY_PATH>": "path to Ed25519 seed; NEVER commit its bytes",
+        "<PYTHON>": "python executable used to launch the server",
+        "<SKILL_DIR>": "installed skill directory"
+      }
+    },
+    "harness": {
+      "source": "dsh-memory-gate-bundle/cordis.patch.yml -> insert.ai-memory-gate.config.env",
+      "transport": "stdio",
+      "env": {
+        "MEMORY_GATE_DATA_DIR": "<DATA_DIR>",
+        "MEMORY_GATE_TENANT": "default",
+        "MEMORY_GATE_POLICY": "<DATA_DIR>/policy.json",
+        "MEMORY_GATE_KEY_PATH": "<KEY_PATH>",
+        "MEMORY_GATE_REQUIRE_EXTERNAL_APPROVAL": "1",
+        "MEMORY_GATE_HYBRID": "1",
+        "MEMORY_GATE_EMBED_CMD": "<PYTHON> <SKILL_DIR>/scripts/embed_ollama.py",
+        "MG_EMBED_MODEL": "bge-m3",
+        "MG_OLLAMA_URL": "http://127.0.0.1:11434",
+        "MEMORY_GATE_EMBED_MIN_COS": "0.45",
+        "MEMORY_GATE_EMBED_MARGIN": "0"
+      }
+    },
+    "marvis": {
+      "source": "mg_cli.py -> call() env defaults + RETRIEVAL.json",
+      "transport": "CLI bridge (not native MCP)",
+      "env": {
+        "MEMORY_GATE_DATA_DIR": "<DATA_DIR>",
+        "MEMORY_GATE_TENANT": "default",
+        "MEMORY_GATE_KEY_PATH": "<KEY_PATH>",
+        "MEMORY_GATE_HYBRID": "1",
+        "MEMORY_GATE_EMBED_CMD": "<PYTHON> <SKILL_DIR>/scripts/embed_ollama.py",
+        "MG_EMBED_MODEL": "bge-m3",
+        "MG_OLLAMA_URL": "http://127.0.0.1:11434",
+        "MEMORY_GATE_EMBED_MIN_COS": "0.45",
+        "MEMORY_GATE_EMBED_MARGIN": "0"
+      }
+    },
+    "lobsterai": {
+      "source": "~/.lobsterai/dsh-profile/profiles/lobsterai/cordis.patch.yml -> insert.ai-memory-gate.config.env",
+      "transport": "stdio",
+      "env": {
+        "MEMORY_GATE_DATA_DIR": "<DATA_DIR>",
+        "MEMORY_GATE_TENANT": "default",
+        "MEMORY_GATE_POLICY": "<DATA_DIR>/policy.json",
+        "MEMORY_GATE_KEY_PATH": "<KEY_PATH>",
+        "MEMORY_GATE_REQUIRE_EXTERNAL_APPROVAL": "1",
+        "MEMORY_GATE_HYBRID": "1",
+        "MG_EMBED_MODEL": "bge-m3",
+        "MG_OLLAMA_URL": "http://127.0.0.1:11434",
+        "MEMORY_GATE_EMBED_MIN_COS": "0.45",
+        "MEMORY_GATE_EMBED_MARGIN": "0"
+      }
+    }
+  },
+  "never_commit": [
+    "signing.key / *.seed (private key bytes)",
+    "data/memory.db and other runtime databases",
+    "absolute user home paths (C:\\Users\\<name>\\...)",
+    "API keys, SMTP passwords, tokens",
+    "the resolved <KEY_PATH> value"
+  ],
+  "tuning": {
+    "source_of_truth": "RETRIEVAL.json in this skill",
+    "keys": [
+      "MEMORY_GATE_EMBED_MIN_COS",
+      "MEMORY_GATE_EMBED_MARGIN"
+    ],
+    "note": "Configs must match RETRIEVAL.json; mg_config.py check verifies shape and values."
+  },
+  "deployment_checks": [
+    "process start time >= config mtime (runtime actually loaded the new env)",
+    "mg_cli.py search --verbose shows backend=semantic only when Ollama is reachable",
+    "mg_sync.py check returns SYNC_OK"
+  ]
+}

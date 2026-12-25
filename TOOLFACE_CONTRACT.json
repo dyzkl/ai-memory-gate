@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "frozen_at": "2026-12-25",
+  "tool_count": 12,
+  "toolface_sha256": "6b8e85c107601b76905c1f2972a1c9a8452f83504bbee19cbabb5f417ced8d2c",
+  "tools": [
+    "memory.propose",
+    "memory.approve",
+    "memory.search",
+    "health.check",
+    "handoff.get",
+    "memory.admin",
+    "conversation.search",
+    "knowledge.search",
+    "archive.status"
+  ],
+  "rule": "9-tool input schema is FROZEN (v1). New capabilities go through memory.admin(action=...) — its schema is a plain string, so new actions do NOT change the toolface. Do not add parameters to the 9 tool schemas. Any schema/description change changes toolface_sha256: mg_contract.py reports CONTRACT_DRIFT until you deliberately bump this file (python mg_contract.py --bump) and re-run mg_resign.py."
+}

@@ -1,0 +1,8 @@
+{
+ "id": "kollab-identity",
+ "name": "Kollab Identity Bridge",
+ "version": "1.0.0",
+ "entry": "mg_identity.py",
+ "description": "agent@device HMAC token bridge -> caller.authenticated",
+ "default_enabled": true
+}

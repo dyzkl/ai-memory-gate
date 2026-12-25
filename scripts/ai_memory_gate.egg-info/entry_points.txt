@@ -1,0 +1,3 @@
+[console_scripts]
+memory-gate = mg:main
+mg = mg:main

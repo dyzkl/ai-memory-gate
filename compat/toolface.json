@@ -1,0 +1,24 @@
+{
+ "ts": "2026-12-25 21:55:14",
+ "build_id": "1ecbdb3972fa",
+ "toolface_sha256": "6b8e85c107601b76905c1f2972a1c9a8452f83504bbee19cbabb5f417ced8d2c",
+ "tool_count": 12,
+ "frozen_at": "2026-12-25",
+ "tools": [
+  "memory.propose",
+  "memory.approve",
+  "memory.search",
+  "health.check",
+  "handoff.get",
+  "memory.admin",
+  "conversation.search",
+  "knowledge.search",
+  "archive.status"
+ ],
+ "external_installed": {
+  "kollab": "0.33.0",
+  "fava-trails": null,
+  "hindsight-all": null,
+  "superlocalmemory": null
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "metric_kind": "isolated derived-layer audit (no production writes)",
+ "copy_sec": 0.9,
+ "raw_candidate_events": 149325,
+ "before": {
+  "items": 149325,
+  "l1_items": 149325,
+  "claims": 660,
+  "evidence": 139137,
+  "distinct_content_hash": 135003,
+  "long_items": 13069,
+  "by_layer": {
+   "L1": 149325
+  },
+  "by_role": {
+   "assistant": 143665,
+   "developer": 8,
+   "system": 325,
+   "user": 5327
+  },
+  "claim_by_status": {
+   "accepted": 582,
+   "pending_review": 16,
+   "rejected_by_gate": 51,
+   "rejected_by_llm": 6,
+   "rejected_duplicate": 5
+  },
+  "claim_by_review": {
+   "duplicate": 3,
+   "human_reviewed": 149,
+   "needs_review": 74,
+   "rule_bulk_accepted": 434
+  },
+  "quality_flags": {
+   "[]": 136316,
+   "[\"suspect_path\"]": 5544,
+   "[\"suspect_path\", \"dup\"]": 3142,
+   "[\"dup\"]": 1104,
+   "[\"is_long\"]": 774,
+   "[\"amount_like\"]": 765,
+   "[\"suspect_path\", \"is_long\"]": 578,
+   "[\"suspect_path\", \"amount_like\"]": 233
+  },
+  "dup_content_hash_rows": 14322,
+  "dup_ratio": 0.0959
+ },
+ "rebuild": {
+  "rc": 0,
+  "stdout": "BUILD_L1 inserted=0 (candidate events scanned=0)",
+  "elapsed_sec": 3.1,
+  "inserted_items": 0,
+  "after_items": 149325,
+  "coverage_before": 1.0,
+  "coverage_after": 1.0
+ },
+ "recommendation": [
+  "L1 覆盖已接近 100%，无需全量重建",
+  "存在 content_hash 重复（9.59%），但重复多为不同来源/层级的物化，不建议直接删；先保留证据锚点",
+  "knowledge.db 为可重建派生层，不纳入冷备；conversation.db 冷备已覆盖重建原料"
+ ],
+ "verdict": "DERIVED_AUDIT_OK"
+}
