@@ -27,7 +27,7 @@
 
 - TRACKED: 122 files (after adding this doc)
 - MCP tools (TOOLFACE_CONTRACT): 12
-- Version: 0.40.1; build: `0ad4920b3e56`
+- Version: 0.40.1; build: `34591f28e7a5`
 
 ## What is still running
 
