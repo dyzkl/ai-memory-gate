@@ -46,6 +46,10 @@ class TestPackaging(unittest.TestCase):
         self.assertIn("PACKAGE_OK", out)
 
     def test_eval_manifest(self):
+        root = os.environ.get("MG_EVAL_ROOT") or os.path.join(
+            os.path.expanduser("~"), "Documents", "deepseek-harness", "default-workspace")
+        if not os.path.isdir(os.path.join(root, "review_tmp")):
+            self.skipTest("eval datasets not present on this machine (CI)")
         rc, out, err = _run("mg_eval_manifest.py")
         self.assertEqual(rc, 0, err[:200])
         self.assertIn("EVAL_MANIFEST_OK", out)
