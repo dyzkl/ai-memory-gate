@@ -234,13 +234,11 @@ def http_proxy(info):
     import mg_http as _H
     port = int(info.get("http_port") or 8766)
     url = "http://127.0.0.1:%d/mcp" % port
-    tok = _H._issue_token()
-    if not tok:
+    if not _H._issue_token():
         sys.stderr.write("E_HTTP_PROXY no trusted identity token (run: mg identity init)\n")
         return 1
     hdrs = {"Content-Type": "application/json",
-            "MCP-Protocol-Version": _H.PROTO,
-            "Authorization": "Bearer " + tok}
+            "MCP-Protocol-Version": _H.PROTO}
     hub_token = None
     if info.get("hub_control") == "kollab":
         tf = os.path.join(os.path.expanduser("~"), ".ai-memory-gate", "hub_token.json")
@@ -277,7 +275,15 @@ def http_proxy(info):
             args = (req.get("params") or {}).get("arguments")
             if isinstance(args, dict):
                 args["identity_token"] = hub_token
-        h = dict(hdrs, **{"Mcp-Method": method})
+        # Re-issue a fresh short-lived token for every request: a launcher is
+        # long-lived, but tokens expire after max_age_sec (default 300s).
+        tok = _H._issue_token()
+        if not tok:
+            _emit({"jsonrpc": "2.0", "id": req.get("id"),
+                   "error": {"code": -32000,
+                             "message": "E_HTTP_PROXY no trusted identity token (run: mg identity init)"}})
+            continue
+        h = dict(hdrs, **{"Authorization": "Bearer " + tok, "Mcp-Method": method})
         if method == "tools/call":
             h["Mcp-Name"] = str((req.get("params") or {}).get("name") or "")
         r = _ur.Request(url, data=_json.dumps(req).encode("utf-8"), headers=h, method="POST")
