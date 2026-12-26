@@ -1,5 +1,10 @@
 # ai-memory-gate — 多智能体共享记忆（对话库 + 知识库 + 记忆库）
 
+[![ci](https://github.com/dyzkl/ai-memory-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/dyzkl/ai-memory-gate/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/dyzkl/ai-memory-gate)](https://github.com/dyzkl/ai-memory-gate/releases)
+[![license: MIT](https://img.shields.io/github/license/dyzkl/ai-memory-gate)](LICENSE)
+
+
 > **第一次来？先看 [START_HERE.md](START_HERE.md)（一页纸）**。
 
 **多智能体共享记忆**：多个 AI agent 在本机共用一个长期记忆系统，包含三个库：
