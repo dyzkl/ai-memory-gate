@@ -113,6 +113,24 @@ class TestEvidenceRefRfc1(unittest.TestCase):
                           "5dd3d539-b012-4164-85ca-ac9f01be69c1", 7, ""),
             "1a386084033a245dfe27")
 
+    def test_render_json_preserves_client_fields(self):
+        import tempfile
+        import mg_config_render as CR
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump({"mcpServers": {"ai-memory-gate": {
+                "command": "old", "args": ["old.py"], "env": {"X": "1"},
+                "description": "keep me", "timeout": 180000}}}, f)
+            p = f.name
+        try:
+            CR.render_json_client(p)
+            e = json.load(open(p, encoding="utf-8"))["mcpServers"]["ai-memory-gate"]
+            self.assertEqual(e["description"], "keep me")
+            self.assertEqual(e["timeout"], 180000)
+            self.assertTrue(e["args"][0].endswith("mg_mcp_launcher.py"))
+            self.assertEqual(e["env"], {})
+        finally:
+            os.remove(p)
+
 
 @unittest.skipUnless(HAS_LOCAL_DATA, "local three-store data not present")
 class TestLocalStores(unittest.TestCase):
