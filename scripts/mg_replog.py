@@ -137,7 +137,25 @@ def _git(cwd, *args):
 
 def demo():
     tmp = tempfile.mkdtemp(prefix="mg_replog_demo_")
+    global DB
+    old_db = DB
+    old_key = os.environ.get("MEMORY_GATE_KEY_PATH")
     try:
+        # synthetic data so the demo is self-contained on any fresh host (CI)
+        demo_db = os.path.join(tmp, "demo.db")
+        con = sqlite3.connect(demo_db)
+        con.execute("CREATE TABLE memories (id INTEGER PRIMARY KEY, tenant TEXT, target TEXT, "
+                    "content TEXT, value_hash TEXT, superseded_by INTEGER, deleted_at TEXT, erased_at TEXT)")
+        for i in (1, 2):
+            c = "synthetic demo memory %d" % i
+            con.execute("INSERT INTO memories (id,tenant,target,content,value_hash,superseded_by) "
+                        "VALUES (?, 'default', ?, ?, ?, NULL)", (i, "demo/memory-%d" % i, c, _sha(c)))
+        con.commit(); con.close()
+        DB = demo_db
+        keyfile = os.path.join(tmp, "demo.key")
+        with open(keyfile, "wb") as f:
+            f.write(bytes(range(32)))
+        os.environ["MEMORY_GATE_KEY_PATH"] = keyfile
         remote = os.path.join(tmp, "remote.git")
         _git(tmp, "init", "--bare", "-q", remote)
         a = os.path.join(tmp, "a")
@@ -162,6 +180,11 @@ def demo():
         print("REPLOG_DEMO_FAILED " + str(e)[:200])
         return 1
     finally:
+        DB = old_db
+        if old_key is None:
+            os.environ.pop("MEMORY_GATE_KEY_PATH", None)
+        else:
+            os.environ["MEMORY_GATE_KEY_PATH"] = old_key
         shutil.rmtree(tmp, ignore_errors=True)
 
 
