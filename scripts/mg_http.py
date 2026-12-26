@@ -108,7 +108,7 @@ def _worker_call(method, params):
 
 
 def _server_info():
-    return {"name": "ai-memory-gate", "version": "0.40.0", "build_id": _build_id()}
+    return {"name": "ai-memory-gate", "version": "0.40.1", "build_id": _build_id()}
 
 
 def _port_listener_pid(port):

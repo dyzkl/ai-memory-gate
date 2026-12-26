@@ -1,7 +1,7 @@
 ﻿#!/usr/bin/env python3
 """Health-signal whitelist for the local memory-gate (monitoring side only).
 
-Rationale (v0.40.0, decision B3 option 1): some health issues are *known and
+Rationale (v0.40.1, decision B3 option 1): some health issues are *known and
 accepted* residue, not regressions. Deleting the rows would destroy audit
 history, and adding an "already handled" flag inside the server would change
 the tool surface. So the acknowledgement lives here, on the monitoring side:

@@ -6,3 +6,4 @@ Governed agent memory: three stores (RAW / DERIVED / GOVERNED) + evidence chain.
 - [README](../README.md) · [GOVERNANCE_CONFORMANCE](../GOVERNANCE_CONFORMANCE.md) · [GOVERNANCE](../GOVERNANCE.md)
 - [Public release checklist](../PUBLIC_RELEASE.md)
 - Repository: https://github.com/dyzkl/ai-memory-gate
+- [status.json](status.json) — live build / pin / health / evidence coverage

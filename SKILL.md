@@ -17,12 +17,12 @@ examples_en:
   - "Did I say last week to use SQLite rather than Postgres? Show the original wording and its source"
   - "Delete that memory about the client for good, and give me an erasure proof I can show someone else"
   - "Audit recent memory writes and tell me whether anything bypassed approval"
-version: 0.40.0
+version: 0.40.1
 author: ai-memory-governance contributors
 allowed-tools: mcp__ai-memory-gate__memory.propose, mcp__ai-memory-gate__memory.approve, mcp__ai-memory-gate__memory.search, mcp__ai-memory-gate__health.check, mcp__ai-memory-gate__handoff.get, mcp__ai-memory-gate__memory.admin
 agent_created: true
 ---
-> 版本口径：协议 v0.33.0（MCP 握手）/ 内部功能 v0.40.0（MANIFEST/SKILL）。详见 GOVERNANCE.md「当前版本口径」。
+> 版本口径：协议 v0.33.0（MCP 握手）/ 内部功能 v0.40.1（MANIFEST/SKILL）。详见 GOVERNANCE.md「当前版本口径」。
 
 # 记忆治理闸门（Memory Gate）
 

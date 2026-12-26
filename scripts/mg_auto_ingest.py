@@ -121,9 +121,10 @@ def discover(settle_minutes):
     return out
 
 
-def extract_summary(path, agent, max_claims):
+def extract_summary(path, agent, max_claims, with_refs=False):
     """Read a session file and return conclusion lines only (bounded)."""
     lines = []
+    refs = {}
     if path.endswith(".zstd"):
         try:
             import zstandard
@@ -134,7 +135,7 @@ def extract_summary(path, agent, max_claims):
             return []
     else:
         text = open(path, encoding="utf-8", errors="replace").read(4_000_000)
-    def consider(raw):
+    def consider(raw, seq=None):
         if not MARK.search(raw):
             return
         # keep the sentence around the marker, not the whole JSON line
@@ -163,26 +164,69 @@ def extract_summary(path, agent, max_claims):
         s = s[:240]
         if s not in lines:
             lines.append(s)
+            refs[s] = seq
 
     for ln in text.splitlines():
         raw = ln
+        seq = None
         # JSONL sources (DSH v4 / workbuddy): the human text is nested in
         # data/text/payload fields; match on the decoded payload too.
         try:
             o = json.loads(ln)
             if isinstance(o, dict):
+                seq = o.get("seq")
                 for key in ("text", "content", "data", "payload"):
                     v = o.get(key)
                     if isinstance(v, str):
-                        consider(v)
+                        consider(v, seq)
                     elif v is not None:
-                        consider(json.dumps(v, ensure_ascii=False))
-            consider(raw)
+                        consider(json.dumps(v, ensure_ascii=False), seq)
+            consider(raw, seq)
         except Exception:
             consider(raw)
         if len(lines) >= max_claims:
             break
-    return lines[:max_claims]
+    out = lines[:max_claims]
+    if with_refs:
+        return [(c, refs.get(c)) for c in out]
+    return out
+
+
+def _event_uid(source, db_id, sid, seq, seq_sub=""):
+    """Same formula as ~/.conv-db/cdb_ingest_ref.py: uid_event()."""
+    import hashlib
+    return hashlib.sha1(("%s|%s|%s|%s|%s" % (source, db_id, sid, seq, seq_sub)).encode("utf-8")).hexdigest()[:20]
+
+
+def _evidence_map(path, agent, pairs):
+    """claim -> evt:<event_uid> for harness sessions (seq is in the session line)."""
+    if agent != "harness":
+        return {}
+    try:
+        sid = None
+        try:
+            import zstandard
+            with open(path, "rb") as fh:
+                head = zstandard.ZstdDecompressor().stream_reader(fh).read(4096)
+            for ln in head.decode("utf-8", "replace").splitlines():
+                try:
+                    o = json.loads(ln)
+                except Exception:
+                    continue
+                if isinstance(o, dict) and o.get("id"):
+                    sid = str(o["id"])
+                    break
+        except Exception:
+            sid = None
+        sid = sid or os.path.basename(os.path.dirname(path))
+        out = {}
+        for c, seq in pairs:
+            if seq is None:
+                continue
+            out[c] = "evt:" + _event_uid("harness", "hns-dsh", sid, seq, "")
+        return out
+    except Exception:
+        return {}
 
 
 def _pending_contents():
@@ -245,7 +289,8 @@ def cmd_run(settle, dry, max_sessions, max_claims):
     made = 0
     _seen_pending = _pending_contents()
     for sid, agent, path, mt in fresh:
-        claims = extract_summary(path, agent, max_claims)
+        pairs = extract_summary(path, agent, max_claims, with_refs=True)
+        claims = [c for c, _ in pairs]
         claims = [c for c in claims if c not in _seen_pending]
         if not claims:
             s["sessions"][sid] = {"status": "no_conclusions", "agent": agent, "path": path}
@@ -254,8 +299,13 @@ def cmd_run(settle, dry, max_sessions, max_claims):
         _before_ids = set(_pending_ids())
         with open(TMP, "w", encoding="utf-8") as f:
             f.write("\n".join(claims) + "\n")
+        _env = dict(os.environ)
+        _evmap = _evidence_map(path, agent, pairs)
+        if _evmap:
+            _env["MG_CAPTURE_EVIDENCE_MAP"] = json.dumps(_evmap, ensure_ascii=False)
+        print("  EVIDENCE_MAP=%d env=%s" % (len(_evmap), "MG_CAPTURE_EVIDENCE_MAP" in _env))
         r = subprocess.run([sys.executable, HOOKS, "--transcript", TMP, "--agent", agent],
-                           capture_output=True, text=True, encoding="utf-8", timeout=300)
+                           capture_output=True, text=True, encoding="utf-8", timeout=300, env=_env)
         out = (r.stdout or "").strip().splitlines()
         last = out[-1] if out else "(no output)"
         # Fail loudly: a disabled downstream hook used to look like success.

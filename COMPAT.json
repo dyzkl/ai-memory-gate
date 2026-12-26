@@ -1,6 +1,6 @@
 {
   "tested_at": "2026-12-20",
-  "memory_gate": "0.40.0",
+  "memory_gate": "0.40.1",
   "memory_gate_protocol": "0.33.0",
   "mcp_protocol_handshake": "2024-11-05",
   "contract": {

@@ -91,6 +91,29 @@ class TestKollabCompat(unittest.TestCase):
                 os.environ["KOLLAB_SP"] = old
 
 
+class TestEvidenceRefRfc1(unittest.TestCase):
+    """RFC-1 evidence-first propose: evidence_ref normalisation + CLI presence."""
+
+    def test_normalize_ref(self):
+        import mg_evidence_anchor as EA
+        self.assertEqual(EA.normalize_ref("evt:abc123"), "abc123")
+        self.assertEqual(EA.normalize_ref(" event:abc123 "), "abc123")
+        self.assertEqual(EA.normalize_ref("abc123"), "abc123")
+        self.assertEqual(EA.normalize_ref(""), "")
+
+    def test_anchor_cli_present(self):
+        rc, out, err = _run("mg_evidence_graph.py", "--help")
+        self.assertEqual(rc, 0, err[:200])
+        self.assertIn("anchor", out)
+
+    def test_event_uid_formula(self):
+        import mg_auto_ingest as AI
+        self.assertEqual(
+            AI._event_uid("harness", "hns-dsh",
+                          "5dd3d539-b012-4164-85ca-ac9f01be69c1", 7, ""),
+            "1a386084033a245dfe27")
+
+
 @unittest.skipUnless(HAS_LOCAL_DATA, "local three-store data not present")
 class TestLocalStores(unittest.TestCase):
     def test_store_status_json(self):
@@ -109,6 +132,12 @@ class TestLocalStores(unittest.TestCase):
         rc, out, err = _run("mg_chain_incident.py", "check")
         self.assertEqual(rc, 0, err[:200])
         self.assertTrue("CHAIN_INCIDENT_DOCUMENTED" in out or "CHAIN_INTACT" in out)
+
+    def test_evidence_coverage_floor(self):
+        # RFC-1 ratchet: anchors/live must not fall below the floor (raise towards 0.90).
+        rc, out, err = _run("mg_evidence_graph.py", "gate", "--min", "0.70")
+        self.assertEqual(rc, 0, (out + err)[:200])
+        self.assertIn("EVIDENCE_COVERAGE_OK", out)
 
 
 if __name__ == "__main__":

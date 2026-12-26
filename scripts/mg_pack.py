@@ -2,7 +2,7 @@
 """R6-C standard packaging: MCPB 0.3 bundle + uvx/PyPI readiness check.
 
     python scripts/mg_pack.py check
-    python scripts/mg_pack.py bundle [--out dist/ai-memory-gate-0.40.0.mcpb]
+    python scripts/mg_pack.py bundle [--out dist/ai-memory-gate-0.40.1.mcpb]
 
 MCPB (.mcpb) is a ZIP containing a lowercase `manifest.json` (MCPB 0.3 spec),
 `server/` (all runtime Python modules + mgops package), `plugins/`, `skills/`,

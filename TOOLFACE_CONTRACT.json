@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "frozen_at": "2026-12-25",
+  "frozen_at": "2026-12-26",
   "tool_count": 12,
-  "toolface_sha256": "6b8e85c107601b76905c1f2972a1c9a8452f83504bbee19cbabb5f417ced8d2c",
+  "toolface_sha256": "b48cb67cae349a5eef86469e9074a84c8d93f352ec59d952113718bdf6642c53",
   "tools": [
     "memory.propose",
     "memory.approve",

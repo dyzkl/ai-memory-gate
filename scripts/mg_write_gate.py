@@ -150,6 +150,17 @@ def tool_propose(a):
         return error(f"E_UNGROUNDED: {ev_reason}: {canonical(ev_detail, CANON_LEGACY)}")
     if strict_evidence and not ev_ok:
         return error(f"E_UNGROUNDED: {ev_reason}: {canonical(ev_detail, CANON_LEGACY)}")
+    # RFC-1 (2026-12-26): optional explicit evidence reference to a RAW conversation event.
+    _eref = ""
+    if a.get("evidence_ref"):
+        try:
+            import mg_evidence_anchor as _EA
+            _eref = _EA.normalize_ref(a.get("evidence_ref"))
+            if not _EA.find_event(_eref):
+                return error("E_EVIDENCE_REF_NOT_FOUND: no conversation event.event_uid=%s" % _eref)
+        except Exception as _e:
+            return error("E_EVIDENCE_REF_INVALID: " + str(_e)[:160])
+        extra_flags.append("EVIDENCE_REF: conversation event %s will be anchored on approval" % _eref)
     # v0.17 P0: the grounding check above catches a summary that asserts MORE
     # than its evidence. It cannot catch one that asserts the OPPOSITE: dropping
     # a negation keeps every noun and every number, so it passes cleanly.
@@ -306,7 +317,8 @@ def tool_propose(a):
         inherited_from.append("namespace:" + namespace_of(target))
     # v0.19 P0-2: the proposer is part of the approved payload from version 3 on.
     ohash = op_digest(target, content, source, reason, evidence, corrects, vhash, claimant, level,
-                      provenance, extractor, proposed_by=proposer, payload_version=3)
+                      provenance, extractor, proposed_by=proposer, payload_version=3,
+                      evidence_ref=(_eref or None))
     sdigest = state_digest_of(TENANT)
     # TTL: proposals expire; default 3600s, overridable via env (0 = no expiry).
     ttl = int(os.environ.get("MEMORY_GATE_APPROVAL_TTL", "3600") or 0)
@@ -316,14 +328,14 @@ def tool_propose(a):
         "INSERT INTO proposals(ts,target,content,source,reason,protected,suspicious,untrusted,user_id,derived_from,"
         "op_hash,proposed_by,tenant,generation,state_digest,expires_at,evidence,evidence_verified,value_hash,corrects,"
         "claimant,claim_type,sensitivity,provenance,extractor,quorum,payload_version,enc,kind,quarantine,branch,"
-        "taint_inherited,taint_from) "
-        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "taint_inherited,taint_from,evidence_ref) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (now(), target, (vault_seal(content) if vault_enabled() else content), source, reason,
          prot, susp, untr, uid, derived,
          ohash, proposer, TENANT, generation, sdigest, expires_at,
          evidence or "", int(ev_ok), vhash, corrects, claimant or "", claim_type, level,
          provenance, extractor or "", quorum, 3, 1 if vault_enabled() else 0, kind, quarantine_flag,
-         branch, int(inh_bad), inh_from))
+         branch, int(inh_bad), inh_from, _eref or ""))
     db.execute("UPDATE proposals SET proposer_kid=? WHERE id=? AND tenant=?",
                (active_signer_kid(), cur.lastrowid, TENANT))
     _pproj = str(a.get("project") or "").strip()
@@ -357,7 +369,7 @@ def tool_propose(a):
                    "op_hash": ohash[:16], "state_digest": sdigest[:16],
                    "expires_at": expires_at, "tenant": TENANT,
                    "evidence_verified": bool(ev_ok), "evidence_reason": ev_reason,
-                   "value_hash": vhash[:16], "corrects": corrects,
+                   "value_hash": vhash[:16], "corrects": corrects, "evidence_ref": _eref or None,
                    "claim_type": claim_type, "claimant": claimant,
                    "provenance": provenance, "extractor": extractor or None,
                    "quorum": quorum, "kind": kind,
@@ -379,6 +391,14 @@ def tool_approve(a):
         return error(f"Proposal {pid} does not exist")
     if row["status"] != "pending":
         return error(f"Proposal {pid} already processed (status={row['status']})")
+    _evidence_ref = (row["evidence_ref"] if "evidence_ref" in row.keys() else "") or ""
+    if _evidence_ref:
+        try:
+            import mg_evidence_anchor as _EA
+            if not _EA.find_event(_evidence_ref):
+                return error("E_EVIDENCE_REF_NOT_FOUND: no conversation event.event_uid=%s" % _evidence_ref)
+        except Exception as _e:
+            return error("E_EVIDENCE_REF_INVALID: " + str(_e)[:160])
     # v0.12: a sealed pending payload is opened here; without the key the
     # proposal cannot be approved (and is not silently skipped).
     payload = prop_plain(row)
@@ -399,7 +419,7 @@ def tool_approve(a):
             row["provenance"] if _pv >= 2 else None,
             row["extractor"] if _pv >= 2 else None,
             proposed_by=(row["proposed_by"] if "proposed_by" in row.keys() else None),
-            payload_version=_pv)
+            payload_version=_pv, evidence_ref=(_evidence_ref or None))
         if not hmac.compare_digest(stored_hash, current_hash):
             db.execute("UPDATE proposals SET status='rejected', decision_note=? WHERE id=? AND tenant=?",
                        ("blocked: E_STATE_DRIFT payload changed after proposal", pid, TENANT))
@@ -578,6 +598,14 @@ def tool_approve(a):
                   row["state_digest"] if "state_digest" in row.keys() else None,
                   {"proposal_id": pid, "target": row["target"], "tier": "L1"},
                   mem_branch or "main")
+    _anchor = None
+    if _evidence_ref:
+        try:
+            import mg_evidence_anchor as _EA
+            _anchor = _EA.anchor_event(mid, _evidence_ref, con=db)
+        except Exception as _e:
+            db.rollback()
+            return error("E_EVIDENCE_REF_ANCHOR_FAILED: " + str(_e)[:160])
     db.commit()
     # R8.2 (FAVA-aligned reviewer kind): record whether the approval came from a
     # human operator or an LLM advisory reviewer. Default = human (unchanged).
@@ -610,6 +638,8 @@ def tool_approve(a):
                               ("Withheld from default recall: third-party claim"
                                if claim_type == "third_party_claim" else "Admitted to default recall"))}
     return result({"memory_id": mid, "status": "approved", "tier": "L1", "md_path": md_path,
+                   "evidence_anchor": ({"event_uid": _anchor["event_uid"],
+                                        "quality_rank": _anchor.get("quality_rank")} if _anchor else None),
                    "quarantined": bool(quarantined),
                    "op_hash_verified": bool(stored_hash), "tenant": tenant,
                    "approval_id": appr_id, "approval_signature": appr_sig[:16],

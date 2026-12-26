@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-agent change governance for the local memory-gate installation (v0.40.0).
+"""Multi-agent change governance for the local memory-gate installation (v0.40.1).
 
 Problem it solves: WorkBuddy, Harness and Marvis each hold copies/config of the
 same scheme. When one of them edits a file, the others do not know. This tool
@@ -33,7 +33,7 @@ SKILL = os.path.dirname(HERE)  # ~/.workbuddy/skills/memory-gate
 DATA_DIR = os.path.join(os.path.expanduser("~"), ".ai-memory-gate", "data")
 MANIFEST = os.path.join(SKILL, "MANIFEST.json")
 CHANGELOG = os.path.join(SKILL, "CHANGELOG.jsonl")
-VERSION = "0.40.0"
+VERSION = "0.40.1"
 
 # The authoritative file set. Config lives in DATA_DIR (shared by all agents),
 # so it is tracked with an absolute path marker.

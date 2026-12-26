@@ -1,7 +1,7 @@
 {
   "format": "ai-memory-gate/config-template-v1",
   "purpose": "Version-controlled, de-sensitized env contract for every client. Values marked PLACEHOLDER must be resolved at deploy time; real private keys, user home paths and API secrets NEVER enter git.",
-  "version": "0.40.0",
+  "version": "0.40.1",
   "updated": "2026-12-19",
   "clients": {
     "workbuddy": {

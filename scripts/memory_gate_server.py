@@ -820,6 +820,7 @@ for col, ddl in [
     ("taint_inherited", "INTEGER NOT NULL DEFAULT 0"),
     ("taint_from", "INTEGER"),
     ("project", "TEXT"),
+    ("evidence_ref", "TEXT"),
 ]:
     if col not in _pcols:
         db.execute(f"ALTER TABLE proposals ADD COLUMN {col} {ddl}")
@@ -2493,7 +2494,7 @@ ADMIN_DESC = (
 # reachable via memory.admin(action=...) and also kept in HANDLERS for
 # backward compatibility, so no capability is lost.
 DESC = {
-    "memory.propose": "Submit a write proposal. Sensitive data is rejected; untrusted sources and protected targets are flagged. Nothing persists until memory.approve.",
+    "memory.propose": "Submit a write proposal. Sensitive data is rejected; untrusted sources and protected targets are flagged. Nothing persists until memory.approve. Optional evidence_ref=evt:<event_uid> binds a RAW conversation event; the anchor is written on approval.",
     "memory.approve": "Approve a proposal: write to memory, FTS5 index and Markdown source of truth. Protected/untrusted targets need explicit acknowledgement.",
     "memory.search": "FTS5 search over approved memories; each search is recorded in the injection ledger.",
     "health.check": "Health check: L0 overflow, orphan index, cold entries, contradictions.",
@@ -2510,7 +2511,7 @@ DESC = {
 SCHEMAS = {
     "memory.propose": {"target": "string", "content": "string", "source": "string", "reason": "string",
                        "user_id": "string", "derived_from": "string", "proposed_by": "string",
-                       "generation": "int", "evidence": "string", "require_evidence": "bool",
+                       "generation": "int", "evidence": "string", "evidence_ref": "string", "require_evidence": "bool",
                        "corrects": "int", "claimant": "string", "sensitivity": "string", "reconfirm": "bool",
                        "provenance": "string", "extractor": "string", "quorum": "int",
                        "kind": "string", "trigger": "string", "action": "string",

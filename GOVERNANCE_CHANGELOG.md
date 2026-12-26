@@ -1593,3 +1593,23 @@ excludes: OS-level snapshots, external backups, synced cloud copies, and any rep
   - ⚠️ 两次 import 发现 `memory_gate_server` 默认 DATA_DIR 是 `<skill>/data`（不是 ~/.ai-memory-gate/data）→ 第一次回填跑错库（0 行，无副作用）；设 `MEMORY_GATE_DATA_DIR` 后重跑成功
 - **FEATURE FREEZE**：`compat/FEATURE_FREEZE.md` — 只允许 bug/安全/数据修复/测试/文档/compat 守门；禁新增脚本/工具/表/RFC 例外需人批
 - stats 现状：anchors 240(64.3%)、derived 1(0.3%)、claim_events 181、evidence_field 0
+
+## R14–R22 五端验收闭环（2026-12-26 10:50）
+
+- **R15** `mg_mcp_launcher.py`：http_proxy 启动时只签一次 token（max_age 300s）→ 每请求 `_H._issue_token()` 重签（GitHub commit ec8bec9e；320s 长测 tools/list OK；第二台覆盖文件 sha256 14db5b2f…）
+- **R18** `toolface_pin.json` 重签 072533c4…/9 → 6b8e85c1…/12（12-25 工具面 9→12 后未刷新）；daemon 重启；health.check comparison=match；反向验证 mismatch OK
+- **R21** `HEALTH_BASELINE.json` ack `ORPHAN_APPROVAL_MEMORY approval 180 → missing memory 415`（erasure proof 7 verified）→ health.check open 2→0，ack 5
+- **R14–R22** 五端 full pass：workbuddy / marvis / lobsterai / aipy / harness(lead) 各自用自己的 MCP 工具（VERDICT=NEW，tools 12，build 0ad4920b3e56，三库 returned 2/1/1）
+- 机器侧 `mg_verify_clients.py` → CLIENTS_NEW_OK；`mg_http.py probe` → tools=12 build=0ad4920b3e56
+- 公库：R11 公开 repo + Pages + Release v0.40.0 + MCP Registry io.github.dyzkl/ai-memory-gate@0.40.0（R12）
+- Phase 0 基线 2026-12-26：`review_tmp/baseline-20261226.json`；backup backup-20261226-103551
+
+
+
+## v0.40.1 · RFC-1 evidence_ref 全链 + 收口（2026-12-26）
+
+- **RFC-1**：`memory.propose` 支持 `evidence_ref`（evt:<event_uid>）→ `memory.approve` 自动写 `evidence_anchors`（失败 rollback）；新增 `mg_evidence_graph.py anchor <memory_id> --event <uid>` 与 `gate --min`。
+- **auto-capture**：`extract_summary(with_refs=True)` 返回 claim→seq；`_evidence_map` 用 `sha1("harness|hns-dsh|sid|seq|")[:20]` 算 event_uid（sid 取自 session header id）；env `MG_CAPTURE_EVIDENCE_MAP` → `mg_capture` proposal 带 evidence_ref。
+- **P1**：`tool_auto_session_write` 也按 proposal.evidence_ref 写 anchor（auto_session 不经 approve）。
+- **backfill**：anchors 240 → 282 / live 383（73.6%），gate floor 0.70 棘轮；evidence_field 0、derived 1。
+- 收口：回归测试（unittest 14/14 OK）· 公开 `docs/status.json` · 版本号 0.40.0 → 0.40.1。

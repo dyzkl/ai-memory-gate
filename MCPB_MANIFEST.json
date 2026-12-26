@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "ai-memory-gate",
-  "version": "0.40.0",
+  "version": "0.40.1",
   "description": "Local governed shared memory for heterogeneous agents: three-store trust gradient, propose->approve, verifiable erasure, audit hash chain, MCP 2026-07-28 stateless HTTP.",
   "author": "ai-memory-gate",
   "license": "MIT",

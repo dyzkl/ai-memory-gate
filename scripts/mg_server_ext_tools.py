@@ -40,7 +40,7 @@ def _jcs_number(x):
 
 def op_digest(target, content, source, reason, evidence=None, corrects=None, value_hash_value=None,
               claimant=None, sensitivity=None, provenance=None, extractor=None,
-              proposed_by=None, payload_version=2, canon=None):
+              proposed_by=None, payload_version=2, canon=None, evidence_ref=None):
     """P0-1: hash of the exact operation payload approved by the human.
 
     v0.7: evidence, correction target and value hash are part of the approved
@@ -69,6 +69,8 @@ def op_digest(target, content, source, reason, evidence=None, corrects=None, val
             payload["extractor"] = extractor
     if evidence:
         payload["evidence"] = evidence
+    if evidence_ref and int(payload_version or 1) >= 3:
+        payload["evidence_ref"] = evidence_ref
     if corrects:
         payload["corrects"] = corrects
     if value_hash_value:
@@ -7691,12 +7693,25 @@ def tool_auto_session_write(a):
     db.execute("UPDATE memories SET md_path=? WHERE id=? AND tenant=?", (md_path, mid, TENANT))
     db.execute("UPDATE proposals SET status='auto_session', decision_note=?, consumed=1 WHERE id=? AND tenant=?",
                ("auto_session batch=" + batch, int(pid), TENANT))
+    # RFC-1: an explicit evidence_ref on the proposal becomes an anchor here too (auto_session
+    # does not go through memory.approve, so this path must record it itself).
+    _eref = (row["evidence_ref"] if "evidence_ref" in row.keys() else "") or ""
+    _anchor = None
+    if _eref:
+        try:
+            import mg_evidence_anchor as _EA
+            _anchor = _EA.anchor_event(mid, _eref, con=db)
+        except Exception as _e:
+            db.rollback()
+            return error("E_EVIDENCE_REF_ANCHOR_FAILED: " + str(_e)[:160])
     record_change("auto_session", mid, None, row["state_digest"],
                   {"proposal_id": int(pid), "target": tgt, "batch": batch, "auto_session": True},
                   row["branch"] or "main")
     db.commit()
     return result({"status": "auto_session", "memory_id": mid, "batch": batch,
                    "auto_session": True, "state": "UNVERIFIED",
+                   "evidence_anchor": ({"event_uid": _anchor["event_uid"],
+                                        "quality_rank": _anchor.get("quality_rank")} if _anchor else None),
                    "note": "not an approval: hidden from default recall; include_auto_session=true to read; rollback by batch"})
 
 def tool_auto_session_rollback(a):
@@ -8117,4 +8132,3 @@ def handle(msg):
             return {"jsonrpc": "2.0", "id": mid, "result":
                     error("E_PROXY_FORWARD: %s" % exc)}
     return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"Method not found: {method}"}}
-

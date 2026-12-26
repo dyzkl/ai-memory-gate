@@ -1,9 +1,21 @@
-__pycache__/
-*.pyc
+# --- never track: runtime state, keys, database ---
+data/
+.watch-backups/
+WATCHLOG.jsonl
+
+# --- never track: editor/agent scratch copies of controlled files ---
 *.bak
 *.bak-*
-data/
-build/
-dist/
-.watch-backups/
-*.log
+*.bak.*
+*.tmp
+*.swp
+*.orig
+
+# --- python noise ---
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- local overrides ---
+.env
+*.local

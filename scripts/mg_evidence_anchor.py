@@ -55,12 +55,13 @@ def _esc(s):
     return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
-def _ensure_cols(con):
+def _ensure_cols(con, commit=True):
     have = {r[1] for r in con.execute("pragma table_info(evidence_anchors)")}
     for c, t in (("anchor_role", "TEXT"), ("anchor_event_type", "TEXT"), ("quality_rank", "INTEGER")):
         if c not in have:
             con.execute("ALTER TABLE evidence_anchors ADD COLUMN %s %s" % (c, t))
-    con.commit()
+    if commit:
+        con.commit()
 
 
 def _one(args):
@@ -93,6 +94,79 @@ def _insert(con, mid, hv):
          hashlib.sha256(hv["snippet"].encode("utf-8")).hexdigest()[:32],
          time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
          hv.get("anchor_role", ""), hv.get("anchor_event_type", ""), hv.get("quality_rank")))
+
+
+def normalize_ref(ref):
+    """evt:<event_uid> (or bare event_uid / event:<uid>) -> bare event_uid."""
+    s = str(ref or "").strip()
+    low = s.lower()
+    if low.startswith("evt:"):
+        s = s[4:].strip()
+    elif low.startswith("event:"):
+        s = s[6:].strip()
+    return s
+
+
+def _qr_for(role, event_type, content):
+    """Same quality ordering as the backfill SQL (1 is best)."""
+    if role in ("user", "assistant") and event_type == "message" and not str(content or "").startswith("<cb_summary>"):
+        return 1
+    if event_type == "reasoning":
+        return 2
+    if event_type in ("function_call", "tool/call"):
+        return 3
+    if event_type in ("tool/result", "function_call_result"):
+        return 4
+    if role == "system":
+        return 5
+    return 6
+
+
+def find_event(ref):
+    """Explicit evidence_ref -> the RAW conversation event (or None)."""
+    uid = normalize_ref(ref)
+    if not uid:
+        return None
+    c = sqlite3.connect("file:%s?mode=ro" % CONV.replace("?", "%3f"), uri=True, timeout=30)
+    c.row_factory = sqlite3.Row
+    try:
+        r = c.execute("SELECT event_uid, source, session_uid, event_time, content, role, event_type "
+                      "FROM event WHERE event_uid=?", (uid,)).fetchone()
+        return dict(r) if r else None
+    finally:
+        c.close()
+
+
+def anchor_event(mid, ref, con=None):
+    """RFC-1: attach an explicitly cited conversation event to memory `mid`.
+
+    Called from memory.approve after the memory row exists (same transaction),
+    or from `mg_evidence_graph.py anchor` for backfill. Raises LookupError when
+    the event_uid is unknown. Uses the same evidence_anchors table as backfill.
+    """
+    ev = find_event(ref)
+    if not ev:
+        raise LookupError("evidence_ref not found in conversation.db: %s" % normalize_ref(ref))
+    own = con is None
+    if own:
+        con = sqlite3.connect(MEMDB, timeout=60)
+    con.execute(DDL)
+    _ensure_cols(con, commit=own)
+    row = con.execute("SELECT content FROM memories WHERE id=?", (mid,)).fetchone()
+    q = _norm(row[0] if row else "")[:24]
+    content = ev.get("content") or ""
+    snippet = _norm(content)[:200]
+    hv = {"event_uid": ev["event_uid"], "conv_source": ev.get("source") or "",
+          "session_uid": ev.get("session_uid") or "", "event_time": ev.get("event_time"),
+          "matched_len": len(q) if q and q in _norm(content) else 0,
+          "snippet": snippet, "anchor_role": ev.get("role") or "",
+          "anchor_event_type": ev.get("event_type") or "",
+          "quality_rank": _qr_for(ev.get("role"), ev.get("event_type"), content)}
+    _insert(con, mid, hv)
+    if own:
+        con.commit()
+        con.close()
+    return dict(memory_id=mid, **hv)
 
 
 def scan(limit=0, dry=False, workers=6):

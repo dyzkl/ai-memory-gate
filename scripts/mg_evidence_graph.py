@@ -4,9 +4,11 @@
     python scripts/mg_evidence_graph.py why <memory_id> [--json]
     python scripts/mg_evidence_graph.py impact <memory_id> [--json]
     python scripts/mg_evidence_graph.py stats [--json]
+    python scripts/mg_evidence_graph.py anchor <memory_id> --event <event_uid>
 
-Read-only. Walks memory -> proposal -> approvals -> evidence/derived_from ->
+why/impact/stats are read-only. Walks memory -> proposal -> approvals -> evidence/derived_from ->
 downstream dependents. Reports honestly when links are empty (coverage stats).
+anchor writes ONE explicit evidence anchor (RFC-1, 2026-12-26).
 """
 import argparse
 import json
@@ -160,15 +162,53 @@ def stats(as_json=False):
     return 0
 
 
+def anchor(mid, event):
+    """RFC-1: attach an explicit conversation event_uid to a live memory."""
+    c = _con()
+    m = c.execute("SELECT id FROM memories WHERE id=? AND tenant='default' "
+                  "AND deleted_at IS NULL AND erased_at IS NULL", (mid,)).fetchone()
+    c.close()
+    if not m:
+        print("EVIDENCE_GRAPH: live memory %s not found" % mid)
+        return 1
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mg_evidence_anchor as EA
+    try:
+        a = EA.anchor_event(mid, event)
+    except LookupError as e:
+        print("E_EVIDENCE_REF_NOT_FOUND: %s" % e)
+        return 1
+    print("EVIDENCE_ANCHOR_OK memory_id=%s event_uid=%s quality_rank=%s matched_len=%s" % (
+        mid, a["event_uid"], a.get("quality_rank"), a.get("matched_len")))
+    return 0
+
+
+def gate(min_cov=0.70):
+    """RFC-1 coverage ratchet: exit non-zero when anchors/live falls below floor."""
+    c = _con()
+    total = c.execute("SELECT COUNT(*) FROM memories WHERE tenant='default' AND deleted_at IS NULL AND erased_at IS NULL").fetchone()[0]
+    anc = c.execute("SELECT COUNT(DISTINCT memory_id) FROM evidence_anchors").fetchone()[0]
+    c.close()
+    cov = (anc / float(total)) if total else 0.0
+    ok = cov >= float(min_cov)
+    print("EVIDENCE_COVERAGE_%s live=%d anchors=%d coverage=%.1f%% floor=%.0f%%" % (
+        "OK" if ok else "BELOW_FLOOR", total, anc, 100.0 * cov, 100.0 * float(min_cov)))
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     w = sub.add_parser("why"); w.add_argument("memory_id", type=int); w.add_argument("--json", action="store_true")
     i = sub.add_parser("impact"); i.add_argument("memory_id", type=int); i.add_argument("--json", action="store_true")
     s = sub.add_parser("stats"); s.add_argument("--json", action="store_true")
+    an = sub.add_parser("anchor"); an.add_argument("memory_id", type=int); an.add_argument("--event", required=True)
+    g = sub.add_parser("gate"); g.add_argument("--min", type=float, default=0.70, dest="min_cov")
     ns = ap.parse_args()
     if ns.cmd == "why": return why(ns.memory_id, ns.json)
     if ns.cmd == "impact": return impact(ns.memory_id, ns.json)
+    if ns.cmd == "anchor": return anchor(ns.memory_id, ns.event)
+    if ns.cmd == "gate": return gate(ns.min_cov)
     return stats(ns.json)
 
 

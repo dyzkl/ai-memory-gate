@@ -1,10 +1,4 @@
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/dyzkl/ai-memory-gate)
 # ai-memory-gate — 多智能体共享记忆（对话库 + 知识库 + 记忆库）
-
-[![ci](https://github.com/dyzkl/ai-memory-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/dyzkl/ai-memory-gate/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/dyzkl/ai-memory-gate)](https://github.com/dyzkl/ai-memory-gate/releases)
-[![license: MIT](https://img.shields.io/github/license/dyzkl/ai-memory-gate)](LICENSE)
-
 
 > **第一次来？先看 [START_HERE.md](START_HERE.md)（一页纸）**。
 
@@ -14,13 +8,13 @@
 |---|---|---|
 | 对话库（原料） | `~/.conv-db/conversation.db` | 272,621 events / 3,164 sessions / 5 sources（hns-dsh/mrv-main/wb-projects/lob-dsh/kollab-main） |
 | 知识库（加工·可重建派生） | `~/.conv-db/knowledge.db` | L1 71,457 items · L2 644 claims · item_tag 486 行（7 distinct tags） · item_evidence 137,401 |
-| 记忆库（可信·唯一写主） | `~/.ai-memory-gate/data/memory.db` | 415 条治理记忆（373 live） · 提案/审批 · 4 擦除 · 注入 ledger |
+| 记忆库（可信·唯一写主） | `~/.ai-memory-gate/data/memory.db` | 425 条治理记忆（383 live） · 提案/审批 · 4 擦除 · 注入 ledger |
 
 > **三库信任梯度 / 两真一派生**：对话库=不可重建原料（2.2GB，备份）、记忆库=权威真相（10.7MB，唯一写主，备份）、知识库=可由 `mg store rebuild` 从对话库重建的派生层（368MB）。
 > 查事实 → 记忆库；找证据 → 知识库；要逐字原话 → 对话库。详见 [skills/memory-gate/SKILL.md](skills/memory-gate/SKILL.md)。
 > 数字来源：`python scripts/mg_store.py status`（`mg_docs_check.py` 自动校验本行 `AUTO_STORE_NUMBERS`）。
 
-AUTO_STORE_NUMBERS: events=278028 sessions=3178 items=149325 claims=660 evidence=139137
+AUTO_STORE_NUMBERS: events=285725 sessions=3184 items=150384 claims=660 evidence=141254
 
 **9 个 MCP 工具**（任何 MCP client 可挂）：
 
@@ -101,7 +95,7 @@ mg http start|stop|status|probe       # MCP 2026-07-28 无状态 HTTP 可选入�
 - 运维实现收回 `scripts/mgops/` 包（status / doctor / release / backup / snapshot 五模块），对外仍只有 `mg status | doctor | release | backup | checkpoint` 五个命令，统一由 `mg_ops.py` 分发。
 - **唯一安装入口 = `install.ps1`**：`-Mode host|client|upgrade|uninstall|status`（默认 `auto`：已装→status，未装→host）。
   `install.cmd` 保留为指向 install.ps1 的薄代理，不再承载逻辑。
-- **标准打包（R6-C）**：`mg package check` 校验 pyproject/entry_point/MCPB 完整性；`mg package bundle` 生成 `dist/ai-memory-gate-0.40.0.mcpb`（[MCPB 0.3](https://github.com/modelcontextprotocol/mcpb/blob/d66d732877559cc1bb2f3621803cfa7d04c3af7c/MANIFEST.md) 标准 zip，含 `manifest.json` + `server/` + `plugins/` + `skills/` + 配置）；PyPI/uvx 走 `pyproject.toml`（`uvx ai-memory-gate` / `uv build` 已验证），`install.ps1` 收敛为薄包装（先 `mg_pack.py check` 再调 `mg.py`）。
+- **标准打包（R6-C）**：`mg package check` 校验 pyproject/entry_point/MCPB 完整性；`mg package bundle` 生成 `dist/ai-memory-gate-0.40.1.mcpb`（[MCPB 0.3](https://github.com/modelcontextprotocol/mcpb/blob/d66d732877559cc1bb2f3621803cfa7d04c3af7c/MANIFEST.md) 标准 zip，含 `manifest.json` + `server/` + `plugins/` + `skills/` + 配置）；PyPI/uvx 走 `pyproject.toml`（`uvx ai-memory-gate` / `uv build` 已验证），`install.ps1` 收敛为薄包装（先 `mg_pack.py check` 再调 `mg.py`）。
 
 ### 归档与评测资产（R4）
 
@@ -159,7 +153,7 @@ python scripts/mg_build.py stats
 
 ## 版本
 
-协议 v0.33.0（MCP 握手）/ 内部 v0.40.0。
+协议 v0.33.0（MCP 握手）/ 内部 v0.40.1。
 
 ## 统一访问入口（Phase6 P1）
 

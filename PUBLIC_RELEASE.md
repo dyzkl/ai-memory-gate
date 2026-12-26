@@ -10,11 +10,11 @@ lists what a public repo needs and what is already in this skill.
 | `LICENSE` (MIT) | ✅ |
 | `README.md` / `START_HERE.md` / `GOVERNANCE.md` | ✅ |
 | `CONTRIBUTING.md` / `SECURITY.md` | ✅ |
-| `CHANGELOG` (GOVERNANCE_CHANGELOG.md) + semver `0.40.0` | ✅ |
+| `CHANGELOG` (GOVERNANCE_CHANGELOG.md) + semver `0.40.1` | ✅ |
 | `.github/workflows/ci.yml` (compileall + pack check + unittest) | ✅ |
 | `tests/test_smoke.py` (10 tests) | ✅ |
 | `pyproject.toml` (license authors readme keywords classifiers) | ✅ |
-| `MCPB_MANIFEST.json` + `dist/ai-memory-gate-0.40.0.mcpb` | ✅ |
+| `MCPB_MANIFEST.json` + `dist/ai-memory-gate-0.40.1.mcpb` | ✅ |
 | `GOVERNANCE_CONFORMANCE.md` (MCP-GOV-1 v0.1, 7 checks) | ✅ |
 | `compat/` (pins, toolface snapshot, upgrade runbook, kernel boundary) | ✅ |
 | new B1–B5 entry points (see below) | ✅ |

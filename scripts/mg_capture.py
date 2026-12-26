@@ -120,6 +120,10 @@ def main():
 
     text = open(ns.summary_file, encoding="utf-8").read() if ns.summary_file else sys.stdin.read()
     claims = extract(text, ns.mode)[:max(0, ns.max)]
+    try:
+        evmap = json.loads(os.environ.get("MG_CAPTURE_EVIDENCE_MAP") or "{}")
+    except Exception:
+        evmap = {}
     proposals = []
     for c in claims:
         digest = hashlib.sha256(c.encode("utf-8")).hexdigest()[:12]
@@ -135,6 +139,8 @@ def main():
             "claim_type": "third_party_claim",
             "claimant": "session-summary",
         })
+        if isinstance(evmap, dict) and c in evmap:
+            proposals[-1]["evidence_ref"] = evmap[c]
     results = []
     for p in proposals:
         if ns.dry_run:
