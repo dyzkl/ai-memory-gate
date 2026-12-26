@@ -1,24 +1,21 @@
 {
-  "name": "ai-memory-gate",
-  "description": "Multi-agent shared memory: conversation store + knowledge store + governed memory store. 9 MCP tools (memory.search / conversation.search / knowledge.search / memory.propose / memory.approve / handoff.get / health.check / memory.admin / archive.status). Local-first, stdlib-only; propose/approve write gate, 21 hash chains, verifiable erasure, graded recall state.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dyzkl/ai-memory-gate",
+  "title": "ai-memory-gate",
+  "description": "Governed multi-agent memory: three stores, approval gate, evidence chain, offline proofs.",
+  "repository": {
+    "url": "https://github.com/dyzkl/ai-memory-gate",
+    "source": "github"
+  },
   "version": "0.40.0",
-  "license": "MIT",
-  "transport": "stdio",
-  "server": {
-    "type": "stdio",
-    "command": "python",
-    "args": ["scripts/memory_gate_server.py"]
-  },
-  "tools": [
-    "memory.propose", "memory.approve", "memory.search", "health.check",
-    "handoff.get", "memory.admin", "conversation.search", "knowledge.search", "archive.status"
-  ],
-  "stores": {
-    "memory": "memory.db (governed memories: proposals/approvals/erasures; 21 chains)",
-    "conversation": "conversation.db (raw events + sessions; 4 sources)",
-    "knowledge": "knowledge.db (L1 items / L2 claims / L3 tags)"
-  },
-  "contract": "TOOLFACE_CONTRACT.json (9-tool input schema frozen v1; sha in file)",
-  "install": "uv pip install -e . ; memory-gate onboard",
-  "keywords": ["mcp", "memory", "shared-memory", "multi-agent", "governance", "audit", "erasure"]
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/dyzkl/ai-memory-gate/releases/download/v0.40.0/ai-memory-gate-0.40.0.mcpb",
+      "fileSha256": "37aee0cf8631609ab617895fb199c35c22eadac5ca7f73c1d633d91cbf58bae3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
 }
