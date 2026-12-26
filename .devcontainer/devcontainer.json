@@ -1,0 +1,10 @@
+{
+ "name": "ai-memory-gate",
+ "image": "mcr.microsoft.com/devcontainers/python:3.12",
+ "postCreateCommand": "python -m compileall -q scripts && python scripts/mg_pack.py check && python -m unittest discover -s tests -v",
+ "customizations": {
+  "vscode": {
+   "extensions": []
+  }
+ }
+}
