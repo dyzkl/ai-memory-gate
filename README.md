@@ -1,3 +1,4 @@
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/dyzkl/ai-memory-gate)
 # ai-memory-gate — 多智能体共享记忆（对话库 + 知识库 + 记忆库）
 
 [![ci](https://github.com/dyzkl/ai-memory-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/dyzkl/ai-memory-gate/actions/workflows/ci.yml)
