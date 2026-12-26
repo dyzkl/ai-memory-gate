@@ -176,7 +176,12 @@ def render_json_client(path, env=None):
     raw = open(path, "rb").read()
     has_bom = raw.startswith(b"\xef\xbb\xbf")
     d = json.loads(raw.decode("utf-8-sig"))
-    d["mcpServers"]["ai-memory-gate"] = launcher_entry()
+    # Merge instead of replace: preserve client-specific fields such as
+    # description / timeout / _meta (e.g. MiniMax Code's timeout: 180000).
+    old = d["mcpServers"].get("ai-memory-gate")
+    entry = dict(old) if isinstance(old, dict) else {}
+    entry.update(launcher_entry())
+    d["mcpServers"]["ai-memory-gate"] = entry
     text = json.dumps(d, ensure_ascii=False, indent=2) + "\n"
     with open(path, "w", encoding="utf-8-sig" if has_bom else "utf-8", newline="\n") as f:
         f.write(text)
