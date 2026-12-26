@@ -177,14 +177,20 @@ def main():
                     gw = info.get("gateway") or {}
                     print("  access gateway host=%s port=%s autostart=%s" % (
                         gw.get("host"), gw.get("port"), gw.get("autostart")))
-                    try:
-                        import socket as _sk
-                        _s = _sk.create_connection((str(gw.get("host") or "127.0.0.1"),
-                                                   int(gw.get("port") or 8765)), timeout=1)
-                        _s.close()
-                        print("  gateway reachable")
-                    except Exception:
-                        print("  WARN gateway not running yet (autostart on first client connect)")
+                    if info.get("http_transport"):
+                        # R6-A: 8766 stateless HTTP daemon is the live transport;
+                        # the legacy 8765 TCP gateway is retired and down is normal.
+                        print("  http_transport=true port=%s (legacy 8765 probe skipped)" %
+                              info.get("http_port"))
+                    else:
+                        try:
+                            import socket as _sk
+                            _s = _sk.create_connection((str(gw.get("host") or "127.0.0.1"),
+                                                       int(gw.get("port") or 8765)), timeout=1)
+                            _s.close()
+                            print("  gateway reachable")
+                        except Exception:
+                            print("  WARN gateway not running yet (autostart on first client connect)")
             except Exception as exc:
                 fail("launcher route: " + str(exc)[:120])
         else:
