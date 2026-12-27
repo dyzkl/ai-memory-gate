@@ -24,6 +24,17 @@ AUTO_STORE_NUMBERS: events=285725 sessions=3184 items=150384 claims=660 evidence
 
 另外：`memory.search` 默认隐藏 auto_session 行（`include_auto_session=true` 才可见）；`project` 维度过滤（传了才过滤）。
 
+## 安装（PyPI）
+
+[![PyPI](https://img.shields.io/pypi/v/ai-memory-gate)](https://pypi.org/project/ai-memory-gate/)
+
+```bash
+pip install ai-memory-gate==0.40.1
+memory-gate --help
+```
+
+PyPI 页面：<https://pypi.org/project/ai-memory-gate/>；安装后也会提供等价的 `mg` 命令。
+
 ## 30 秒上手（先记住这一条命令：`mg`）
 
 ```
