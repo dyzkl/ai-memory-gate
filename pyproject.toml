@@ -19,6 +19,11 @@ classifiers = [
     "Intended Audience :: Developers",
 ]
 
+[project.urls]
+Homepage = "https://github.com/dyzkl/ai-memory-gate"
+Repository = "https://github.com/dyzkl/ai-memory-gate"
+Issues = "https://github.com/dyzkl/ai-memory-gate/issues"
+
 [project.scripts]
 memory-gate = "mg:main"
 mg = "mg:main"
@@ -98,4 +103,4 @@ include = ["mgops*"]
 
 [tool.setuptools.data-files]
 "ai-memory-gate/skills" = ["skills/memory-gate/SKILL.md", "skills/memory-gate/selfcheck.md", "skills/memory-gate/policy.md"]
-"ai-memory-gate/config" = ["AGENTS.md", "ACCESS.json", "CLIENT_ENV.json", "CONFIG_TEMPLATE.json", "COMPAT.json", "RETRIEVAL.json", "TOOLFACE_CONTRACT.json", "server.json", "evals/EVAL_MANIFEST.json", "manifest.json"]
+"ai-memory-gate/config" = ["AGENTS.md", "CONFIG_TEMPLATE.json", "COMPAT.json", "RETRIEVAL.json", "TOOLFACE_CONTRACT.json", "server.json", "evals/EVAL_MANIFEST.json", "MCPB_MANIFEST.json"]
